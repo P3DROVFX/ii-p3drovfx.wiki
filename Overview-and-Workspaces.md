@@ -8,6 +8,16 @@ And it doesn't stop at the visual part. ii-p3drovfx extends Hyprland's workspace
 
 ---
 
+## The basics in thirty seconds
+
+1. Press **Super + Tab** — your workspaces appear as a zoomed-out grid.
+2. **Left-click** a window to jump to it. **Middle-click** to close it without visiting it.
+3. **Drag** a window onto another workspace to move it; drop it *onto* another window to swap them.
+4. Workspaces `1, 3, 5` bothering you? **Ctrl + Super + C** compacts them to `1, 2, 3`.
+5. Like your current arrangement? Open the Cheat Sheet (**Super + /**) → **Workspaces tab** → **New snapshot** — now it's a Workspace Profile you can restore any time with **Ctrl + 1…9**.
+
+---
+
 ## Opening the Overview
 
 * **Super + Tab** toggles the workspace Overview.
@@ -65,13 +75,9 @@ The active workspace is outlined in the current Material accent color, and the o
 
 Three entrance styles for the Overview itself: **Slide + Bounce**, **Smooth Slide** and **Zoom In** (some search flows favor Zoom to stay coherent with the search interface). On top of that, the optional **Cascade entrance** staggers workspace cells in with opacity, position and scale transitions.
 
-Then there's the fun part: the desktop itself can zoom. When the Overview or Cheat Sheet opens, the wallpaper (and optionally scaled window captures riding on it) pulls away beneath the interface. Three background zoom styles are available in **Settings → Overview**:
+Then there's the fun part: the desktop itself can zoom. When the Overview or Cheat Sheet opens, the wallpaper (and optionally scaled window captures riding on it) pulls away beneath the interface. Eight background styles are available in **Settings → Overview**: **Gnome Like** (the full spatial treatment, with the experimental *Scale windows with wallpaper* option), **Soft Focus**, **Camera Push**, **Depth**, **Card Lift**, **Desaturate**, **Directional**, and **Material Shape** — the last one framing the zoomed wallpaper in a Material shape, with its own drop-shadow and scale options.
 
-* **Gnome Like** — the full spatial treatment, with the *Scale windows with wallpaper* (experimental) option
-* **Default** — scales the existing background plane directly
-* **Zoom In** — a centered zoom variant
-
-Video and Wallpaper Engine wallpapers can't be re-processed as static images, so **Gnome Like** and **Zoom In** are automatically locked while one is active — **Default** keeps working because it scales the live video plane.
+Video and Wallpaper Engine wallpapers can't be re-processed as static images, so image-based styles fall back to a safe behavior while one is active (Settings shows a note, and the affected options gray out).
 
 ---
 

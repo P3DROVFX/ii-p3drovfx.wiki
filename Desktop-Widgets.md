@@ -6,6 +6,20 @@ And the collection isn't closed: a **Widget Extension** system lets you install 
 
 ---
 
+## Add your first widget
+
+1. Open Settings (**Super + I**) → **Desktop Widgets**.
+2. Browse the categories (each card shows a live preview) and click **add** on something — a clock is a good start.
+3. It appears on your wallpaper. **Drag it** wherever you like — a 10 px grid and snap guides appear while dragging, and the position is saved the moment you let go.
+4. Widgets with extra options have their own configuration page, opened from the same card in Settings.
+5. When your layout is done, flip **Lock widget positions** so a stray drag can't move anything.
+
+Two settings worth knowing early: **Widget color scheme** decides how widgets pick colors from your Material palette, and each widget's **lock-screen behavior** (hide / keep / center / lock-only) lets you compose a lock screen out of your desktop widgets.
+
+Want more than the built-ins? Jump to [Widget Extensions](#widget-extensions) to install community widgets from GitHub.
+
+---
+
 ## The Widget Manager
 
 Everything starts at **Settings → Desktop Widgets**. Built-in widgets are grouped by category with live previews (loaded progressively, so browsing the catalog doesn't spin up every renderer at once). Add or remove each widget independently; widgets with extra options open their own configuration page from the same card.

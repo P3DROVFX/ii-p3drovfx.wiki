@@ -4,6 +4,16 @@ Tap **Super**, start typing. The launcher in ii-p3drovfx is a full command surfa
 
 In Connect mode the search interface lives inside the [[Dynamic Island|Bar-and-Dynamic-Island]]; otherwise it shares its surface with the [[Overview|Overview-and-Workspaces]], with the workspace view gracefully stepping aside as you type.
 
+## Five things to try right now
+
+1. **Tap Super**, type the first letters of an app, **Enter**. That's the core loop.
+2. Type `sqrt(2)*100` — then try `120 usd to eur`. Live results, no prefix.
+3. Type `reboot` — note how the first Enter asks *"Are you sure?"* instead of firing.
+4. Press **Super + V** — the clipboard manager, with image previews and smart per-type actions.
+5. Type `!` and paste a video URL — a full yt-dlp download manager appears.
+
+The rest of this page is the map of everything else it can do.
+
 ---
 
 ## The essentials

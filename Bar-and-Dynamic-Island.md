@@ -34,6 +34,26 @@ These options stay constrained while the mode is active, so you can't accidental
 
 ---
 
+## Quick start
+
+**Shape your Bar** — everything happens in Settings (**Super + I**) → **Bar**:
+
+1. Pick a **position** (top, bottom, or a vertical edge) and a **corner style** — *Hug*, *Float*, *Rect*, or the *Dynamic Island* pill.
+2. Pick a **background style** (*Visible*, *Adaptive*, *Transparent*, *Islands*).
+3. Arrange the **left / center / right widget lists** — every entry can be shown, hidden or reordered, and many widgets offer multiple visual styles.
+4. **Super + J** toggles the Bar any time; scrolling on it adjusts volume or brightness if you leave those enabled.
+
+**Turn on the Floating Dynamic Island:**
+
+1. Open **Settings → Dynamic Island**. The floating island needs **Connect** shell mode — if you're not in it, the page offers a *Switch to connect mode* button right there.
+2. Enable **Floating Dynamic Island**.
+3. That's it — it wakes up on its own: play some music, let a notification arrive, or start a screen recording and watch it appear. **Hover** to expand (or enable *click-to-expand* for deliberate interaction).
+4. Try dragging a file from your file manager onto it — it becomes a LocalSend / KDE Connect sharing surface.
+
+**Prefer the island docked in the Bar?** Set the Bar position to *Top*, its background to *Transparent* or *Islands*, clear the center widget area, then enable **Dynamic Island in Bar Center** — the page lists anything still missing, and the constraints are enforced automatically while the mode is active.
+
+---
+
 ## The Bar
 
 ### Position and size
