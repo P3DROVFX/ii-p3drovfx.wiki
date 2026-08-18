@@ -4,6 +4,15 @@ Just finished a screen recording and need to chop off the awkward first three se
 
 Under the hood, the interface is pure Quickshell with Qt Multimedia for playback, while **FFmpeg** does the actual processing.
 
+## Quick start
+
+1. Finish a screen recording (**Ctrl + Alt + R** to start/stop fullscreen, or **Super + Shift + R** for a region) — a *"Recording finished — edit it?"* popup appears. Click **Edit Video**.
+   * Or open the editor any time from the Dashboard's **Video Editor** Quick Toggle and drag any video file in.
+2. **Trim** — drag the two timeline handles; playback loops inside the kept range so you always preview the final cut.
+3. **Crop** — drag directly on the preview, or start from an aspect preset (16:9, 9:16, 4:3, 1:1).
+4. **Compress** — set the quality slider and watch the estimated output size.
+5. Click **Save Copy** (writes `<name>_edited_1.mp4` next to the original) — or **Save and Replace** if you're sure. You can close the editor immediately; a notification reports when processing finishes.
+
 ---
 
 ## Getting a video in

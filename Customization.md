@@ -6,6 +6,18 @@ This page covers the appearance and theming systems: Material You colors, wallpa
 
 ---
 
+## Re-theme your desktop in two minutes
+
+1. **Ctrl + Super + T** — pick a wallpaper. The Material palette regenerates from it and the whole shell follows.
+2. **Ctrl + Super + Shift + D** — flip between light and dark mode.
+3. Open Settings (**Super + I**) → **Colors & Themes** — change the *palette style* (vibrant, expressive, monochrome…) or override the accent color if the generated one isn't quite it.
+4. Still in Settings: drag the **system rounding** slider and the **animation speed** multiplier until it feels right.
+5. Happy with the result? **Settings → Presets → Save** — now you can always come back to it (or export it to share).
+
+Everything below is the detail behind those five steps.
+
+---
+
 ## Where your settings live
 
 Almost every preference persists to one file:
@@ -120,7 +132,7 @@ The Dashboard header independently chooses what to display: profile image / dist
 
 ## Presets: your whole setup, saved
 
-The **Preset Manager** (Settings → Presets) captures your entire `config.json` — bar layout, sidebar setup, widgets, dock, appearance, everything — plus a copy of the active wallpaper when it's a local file. Presets live in `~/.config/illogical-impulse/presets/`.
+The **Preset Manager** (Settings → Presets) captures your visual setup — bar layout, sidebar setup, widgets, dock, appearance, everything aesthetic — plus a copy of the active wallpaper when it's a local file. Presets live in `~/.config/illogical-impulse/presets/`.
 
 * **Load** — replaces the active configuration and re-runs the wallpaper/color pipeline with whichever color engine the preset was saved with. A preset is a complete desktop personality, not just a color theme.
 * **Export** — produces a shareable `.zip` with a *sanitized* `config.json` (machine-specific paths handled safely) and the wallpaper when available.
@@ -128,6 +140,8 @@ The **Preset Manager** (Settings → Presets) captures your entire `config.json`
 * **Delete** — removes the preset and its wallpaper copy.
 
 Great for sharing setups — or for keeping a "safe" configuration to come back to after a wild experiment.
+
+**Presets are strictly visual.** Applying or exporting one never touches your durable personal data: search aliases and Google Drive backup settings live separately in `~/.local/state/quickshell/states.json`, and API credentials (AI keys, Gmail and TickTick OAuth) live in the **GNOME Keyring**. The export sanitizer additionally strips anything that looks like a token or secret and rewrites machine-specific home paths — so a shared preset can't leak who you are or overwrite what you've set up.
 
 ---
 
@@ -138,7 +152,8 @@ Not everything belongs in `config.json`. The shell separates three kinds of stat
 | File | Holds | Survives restart? |
 |------|-------|-------------------|
 | `Config.qml` → `config.json` | Your preferences: themes, layouts, behavior | Yes |
-| `Persistent.qml` | Internal UI state (remembered tabs, layout memory) | Yes |
+| `Persistent.qml` → `~/.local/state/quickshell/states.json` | Durable user data: remembered tabs, search aliases, Google Drive settings | Yes — survives preset changes and config resets |
+| GNOME Keyring | API credentials (AI keys, Gmail/TickTick OAuth) | Yes — never written to config files |
 | `GlobalStates.qml` | Live runtime state (what's currently open) | No — by design |
 
 The Settings app itself is modular: 30+ dedicated pages registered in a central page registry, with sub-pages for dense areas, cross-page links (Background → Window Blur, Bar → Dynamic Island…), and a search that jumps to and *highlights* the matching configuration card.

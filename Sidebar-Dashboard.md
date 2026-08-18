@@ -13,6 +13,23 @@ Each section loads and updates on its own, so the Dashboard never behaves like o
 
 ---
 
+## How to use it
+
+**Open it with Super + N.** Click anywhere outside (or press Esc) to dismiss it. If you prefer the mouse, the screen corner can be turned into a trigger — see [Screen corner activation](#screen-corner-activation) below.
+
+The small button row in the header gives you, left to right: **edit quick toggles** (pencil — Android layout only), **reload Hyprland & Quickshell**, **Settings**, and the **session menu** (lock / suspend / power off).
+
+### Common tasks
+
+* **Connect to Wi-Fi** — open the Wi-Fi toggle's expanded view (the arrow/dialog part of the tile): a network list appears inside the Dashboard, with connect, disconnect and password entry right there.
+* **Pair Bluetooth** — same idea: expand the Bluetooth toggle for device management, pairing and battery levels.
+* **Switch Quick Settings layout** — Settings (**Super + I**) → **Sidebars** → Quick Toggle style: *Classic* or *Android*.
+* **Rearrange your toggles** (Android layout) — click the **pencil** in the header. In Edit Mode: **left-click** a tile to enable/disable it, **drag its icon** to move it (across pages too), **drag the handles** to resize, and use the page controls to add or delete pages. Click the pencil again to finish.
+* **Add a task** — the To Do page at the bottom; if TickTick is connected it syncs to your phone within moments (setup steps [below](#to-do)).
+* **Start a timer** — the Timer page; a running timer follows you into the [[Dynamic Island|Bar-and-Dynamic-Island]].
+
+---
+
 ## Opening and positioning
 
 The Dashboard is a Wayland panel that can live on either side of the screen:
@@ -84,7 +101,14 @@ More than a local task list — it's a full task manager that can operate standa
 
 A **cloud indicator** in the widget shows the sync state (connected / syncing / not configured), doubles as a manual refresh button, and — if TickTick isn't set up yet — clicking it takes you straight to the right Settings page.
 
-**Setup** happens graphically in Settings: enter your TickTick Client ID and Secret (there's a link to the TickTick Developer Center), then authorize in the browser to generate the token. Credentials are stored via the shell's **keyring integration**, with `.env` as a fallback — never in `config.json`.
+**To connect TickTick:**
+
+1. Open Settings (**Super + I**) → **Accounts & Backup**.
+2. Follow the link to the **TickTick Developer Center** and register an app to get a Client ID and Secret.
+3. Paste both into the TickTick fields, then click authorize — your browser opens for the OAuth grant, and the token is generated for you.
+4. Back in the Dashboard, the cloud indicator on the To Do widget turns to *connected*.
+
+Credentials are stored securely in the **GNOME Keyring** (with `.env` as a legacy fallback) — never in `config.json`, and never included in exported presets.
 
 And TickTick is entirely optional: with no credentials, the same interface quietly uses local task storage.
 

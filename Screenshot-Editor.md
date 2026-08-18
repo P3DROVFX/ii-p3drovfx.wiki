@@ -10,6 +10,29 @@ The workflow has three parts, usable together or independently:
 
 ---
 
+## How to take a screenshot
+
+1. Press **Super + Shift + S** — the screen freezes and the Region Selector opens.
+2. **Drag** a rectangle, or just **click** one of the suggested targets (a window, a panel, or a detected image region) as you move the cursor.
+3. Then either:
+   * press **Ctrl + C** (or click **Copy**) to send it straight to the clipboard,
+   * click **Save** / **Save As…** to write a file,
+   * or **right-click** the selection to open the inline editor and annotate first.
+4. In the editor, pick a tool from the toolbar, draw, and use **Ctrl + Z** / **Ctrl + Shift + Z** freely — nothing is baked in until you export.
+
+Shortcuts that skip the selector entirely:
+
+| Keys | Action |
+|------|--------|
+| **Print** | Full screen → clipboard |
+| **Ctrl + Print** | Full screen → clipboard + file |
+| **Super + Shift + X** | OCR a region → text in clipboard |
+| **Super + Shift + A** | Google Lens region search |
+
+> The editor's right-click entry needs **Settings → Screenshots & Recording → Enable built-in right-click screenshot editor** — it's the same toggle described below.
+
+---
+
 ## The Region Selector
 
 Here's the first neat trick: when the selector opens, the screen has *already* been captured. You're selecting on top of a frozen frame — so the dimming layer, cursor guides and the selector itself can never leak into your screenshot. The selector can run on the focused monitor only or follow the shell's configured monitor behavior.
