@@ -4,6 +4,8 @@
 
 ii-p3drovfx is a heavily customized evolution of [ii-vynx](https://github.com/vaguesyntax/ii-vynx), which itself is based on [illogical-impulse](https://github.com/end-4/dots-hyprland). It expands the original shell with new desktop tools, redesigned interfaces, deeper customization, productivity features and tighter system integration — while keeping Material 3 as its visual language.
 
+> **New here?** The **[[Getting Started|Getting-Started]]** page covers installation, your first ten minutes, and how to turn on each major feature.
+
 ---
 
 <p align="center">
@@ -96,6 +98,7 @@ The interconnected modules that complete the desktop:
 
 ### Start here
 
+* [[Getting Started|Getting-Started]]
 * [[Sidebar Dashboard|Sidebar-Dashboard]]
 * [[Screenshot Editor|Screenshot-Editor]]
 * [[Video Editor|Video-Editor]]
