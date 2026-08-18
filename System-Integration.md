@@ -2,6 +2,8 @@
 
 This is the page about everything ii-p3drovfx does *below* the pretty surfaces: audio, networking, Bluetooth, power, displays, security prompts, window management helpers and system monitoring. The design rule is always the same — one shared **service singleton** per domain (in `services/`), consumed by every surface. The Bar, the Dashboard, the Dynamic Island and the desktop widgets never disagree about your battery level, because they're all reading the same object.
 
+**Where to find all of this in practice:** the everyday controls surface as [[Dashboard|Sidebar-Dashboard]] quick toggles (**Super + N**), with the deeper options in the matching Settings pages (**Super + I**). Most features work out of the box; the ones that need a one-time system step tell you exactly what to run — Tailscale prints its `sudo tailscale set --operator` command in the dialog, DNS over TLS ships its own polkit rule, and features that need an external tool (EasyEffects, `warp-cli`, `ddcutil`, `songrec`…) simply light up once it's installed.
+
 ---
 
 ## Audio

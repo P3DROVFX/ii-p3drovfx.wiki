@@ -2,6 +2,12 @@
 
 Everything the Settings app touches — and a fair amount it doesn't — lives in one JSON file. This page maps the configuration system: where things are stored, how persistence works, what protects your config from corruption, and what every top-level section covers.
 
+## Three ways to change a setting
+
+1. **The Settings app** (**Super + I**) — the normal path. Don't browse for the right page; use the **search bar**: it jumps to and highlights the exact configuration card.
+2. **Edit the file** — open `~/.config/illogical-impulse/config.json` in any editor; saved changes apply live, no restart needed. This is also the only path for experimental options that don't have a UI control yet.
+3. **Ask the AI** — with the [[AI assistant|AI-Integration]] set up, "make my bar transparent" is a valid way to configure your desktop; you get a diff card showing exactly what it changed.
+
 ---
 
 ## The files
@@ -9,7 +15,7 @@ Everything the Settings app touches — and a fair amount it doesn't — lives i
 | Path | What it holds |
 |------|---------------|
 | `~/.config/illogical-impulse/config.json` | **The** config file — every persistent preference (`Config.options.*`) |
-| `~/.config/illogical-impulse/states.json` | Internal UI state (`Persistent.states.*`): remembered tabs, layout memory, Hyprland instance tracking |
+| `~/.local/state/quickshell/states.json` | Durable state (`Persistent.states.*`): remembered tabs, layout memory, search aliases, Google Drive settings — survives preset changes and config resets |
 | `~/.config/illogical-impulse/presets/` | Saved [[Presets|Customization]] (config snapshots + wallpaper copies) |
 | `~/.config/illogical-impulse/workspace_profiles/` | [[Workspace Profiles|Overview-and-Workspaces]], one JSON per profile |
 | `~/.config/illogical-impulse/widget_extensions.json` | Third-party [[widget extension|Desktop-Widgets]] metadata and settings |

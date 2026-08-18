@@ -6,6 +6,17 @@ ii-p3drovfx treats AI as a desktop citizen, not a webpage in disguise: a full as
 
 ---
 
+## Your first conversation
+
+1. Press **Super + A** — the left sidebar opens on the AI chat.
+2. Pick a provider and model from the **model picker** in the composer:
+   * **Cloud** — choose Gemini, Claude, OpenRouter, DeepSeek…, then paste your API key into the **key manager** when prompted (each provider links to where a key is obtained). Keys go into the **system keyring**, never into config files.
+   * **Local** — install [Ollama](https://ollama.com), `ollama pull` a model, and select it. No key, no cloud, nothing leaves your machine.
+3. Type. Attach images or files through the composer's attachment tray if you like.
+4. When you're comfortable, try *"make my bar transparent and move it to the bottom"* — the assistant asks permission, then shows a **diff card** of the config change before your eyes. Tool permissions (ask/allow) are tuned in **Settings → AI Assistant**.
+
+---
+
 ## Where you talk to it
 
 * **The sidebar AI chat** — the classic home: a persistent chat panel in the left sidebar (enable it via the sidebar policies, including a **Local** mode that restricts the panel to local models).
