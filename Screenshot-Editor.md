@@ -1,17 +1,167 @@
-<html><body><h1>Screenshot Editor</h1><p>The <strong>Screenshot Editor</strong> in ii-p3drovfx is an integrated screen capture and annotation workflow built directly into the Quickshell interface.</p><p>Instead of immediately handing every screenshot to an external application, the Region Selector can capture, crop, annotate, extract information from and export an image without leaving the shell.</p><p>It also integrates with features such as <strong>OCR, reverse image search, AI image input, the Wayland clipboard and a Pixel-style screenshot preview</strong>.</p><blockquote></blockquote><hr><h2>Overview</h2><p>The screenshot workflow is composed of three main parts:</p><ol><li><p><strong>Region Selector</strong> — selects what should be captured</p></li><li><p><strong>Inline Screenshot Editor</strong> — edits and annotates the selected region</p></li><li><p><strong>Screenshot Preview Overlay</strong> — provides quick actions after the capture</p></li></ol><p>These components work together but can also be used independently depending on the selected action and configuration.</p><hr><h1>Region Selector</h1><p>The Region Selector is the entry point for screen capture.</p><p>Rather than displaying a live screen copy after opening, ii-p3drovfx captures the screen first and displays that frozen frame behind the selection interface.</p><p>This prevents the selector itself, cursor guides or dimming layer from accidentally appearing inside the screenshot.</p><p>The selector can operate on the focused monitor only or across the configured monitor behavior of the shell.</p><hr><h2>Rectangular selection</h2><p>The standard mode allows a rectangular region to be selected by dragging across the screen.</p><p>The interface displays the selected dimensions and a visual cursor guide while the region is being created.</p><p>A simple click can also select one of the automatically detected target regions instead of requiring precise manual dragging.</p><hr><h2>Circle to Search</h2><p>The Region Selector also includes a circular gesture mode designed for the image-search workflow.</p><p>This mode can be configured from:</p><p><strong>Settings → Screen Capture → Google Lens</strong></p><p>Available options include:</p><ul><li><p>Rectangular selection</p></li><li><p>Circle to Search</p></li><li><p>Circle stroke width</p></li><li><p>Circle padding</p></li></ul><p>The resulting bounding region is used for the image search action.</p><blockquote></blockquote><hr><h1>Smart Target Regions</h1><p>ii-p3drovfx can display suggested capture regions while the cursor moves across the screen.</p><p>Three types of regions can be enabled independently.</p><h2>Windows</h2><p>The selector receives Hyprland window information and can highlight visible windows on the active workspace.</p><p>This makes it possible to select a window without manually matching its borders.</p><h2>Layers</h2><p>Wayland layer surfaces can also be detected and selected.</p><p>The shell excludes its own bar, vertical bar and dock surfaces from this targeting system.</p><h2>Content regions</h2><p>The selector can additionally run image-region detection against the frozen screenshot.</p><p>This allows visual content inside a larger window to become a suggested capture target rather than limiting automatic selection to window boundaries.</p><p>These hints can be individually enabled from:</p><p><strong>Settings → Screen Capture → Selection → Hint target regions</strong></p><blockquote><</blockquote><hr><h1>Built-in Screenshot Editor</h1><p>When the built-in editor is enabled, <strong>right-clicking after making a rectangular screenshot selection opens the inline editor instead of immediately sending the image to an external annotation tool</strong>.</p><p>The editor works directly on top of the frozen screenshot.</p><p>The selected region can still be moved, resized or completely re-selected before exporting the final image.</p><p>This behavior can be enabled from:</p><p><strong>Settings → Screen Capture → Editor &amp; screenshots → Enable built-in right click screenshot editor</strong></p><hr><h1>Annotation Tools</h1><p>The built-in editor provides a full annotation toolbar inspired by desktop screenshot tools such as Spectacle while remaining integrated into the Material 3 shell.</p><p>Available tools include:</p><h3>Selection</h3><p>Select existing annotations and move or restyle them.</p><h3>Re-crop</h3><p>Draw a completely new capture region without restarting the screenshot workflow.</p><h3>Pencil</h3><p>Draw freehand lines.</p><h3>Highlighter</h3><p>Draw translucent freehand highlights.</p><h3>Line</h3><p>Create straight lines.</p><h3>Arrow</h3><p>Create directional arrows.</p><h3>Rectangle</h3><p>Draw rectangular annotations.</p><h3>Circle</h3><p>Draw circular or elliptical annotations.</p><h3>Star</h3><p>Draw star-shaped annotations.</p><h3>Text</h3><p>Place editable text directly onto the screenshot.</p><h3>Number Badge</h3><p>Place automatically numbered markers useful for tutorials, bug reports and step-by-step instructions.</p><h3>Blur</h3><p>Apply a soft blur over sensitive content.</p><h3>Pixelate</h3><p>Apply block-style pixelation over sensitive content.</p><hr><h2>Shape Fill</h2><p>Closed shapes can optionally be filled with the currently selected color.</p><p>Supported shapes include:</p><ul><li><p>Rectangle</p></li><li><p>Circle</p></li><li><p>Star</p></li></ul><p>This allows annotations to work either as outlines or solid visual highlights.</p><hr><h2>Colors</h2><p>The editor provides a preset color palette directly in the toolbar.</p><p>The current color can be changed without leaving the screenshot interface.</p><p>Changing the color while an existing annotation is selected also restyles that annotation.</p><hr><h2>Line Thickness</h2><p>Annotation thickness can be adjusted directly from the toolbar.</p><p>Available preset widths currently include:</p><ul><li><p>2 px</p></li><li><p>4 px</p></li><li><p>8 px</p></li></ul><p>The selected thickness is also applied when restyling compatible annotations.</p><hr><h1>Blur and Pixelation</h1><p>Sensitive information can be hidden without opening another image editor.</p><p>ii-p3drovfx provides two separate privacy tools.</p><h2>Blur</h2><p>The Blur tool applies a soft, smoothed effect to the painted region.</p><h2>Pixelate</h2><p>Pixelate replaces visual detail with larger blocks.</p><p>Three strength levels are available directly from the toolbar.</p><p>Blur strength is intentionally independent from annotation line thickness, allowing the affected area and the processing intensity to be controlled separately.</p><blockquote></blockquote><hr><h1>Editable Annotations</h1><p>Annotations are not permanently baked into the screenshot as soon as they are created.</p><p>The editor keeps them as structured objects while editing.</p><p>Existing annotations can therefore be:</p><ul><li><p>Selected</p></li><li><p>Moved</p></li><li><p>Deleted</p></li><li><p>Recolored</p></li><li><p>Restyled</p></li><li><p>Resized where applicable</p></li></ul><p>A selected annotation receives its own visual selection outline and delete control.</p><hr><h1>Undo and Redo</h1><p>The editor maintains its own annotation history.</p><p>Supported shortcuts include:</p><ul><li><p><code>Ctrl + Z</code> — Undo</p></li><li><p><code>Ctrl + Shift + Z</code> — Redo</p></li><li><p><code>Ctrl + Y</code> — Redo</p></li></ul><p>The toolbar also exposes dedicated Undo and Redo buttons.</p><p>Changes such as drawing, deleting, moving and restyling annotations participate in this history.</p><hr><h1>Region Adjustment</h1><p>The selected screenshot region remains editable even after entering the annotation workflow.</p><p>It can be resized using:</p><ul><li><p>Four corner handles</p></li><li><p>Four edge handles</p></li><li><p>Full-length draggable edges</p></li></ul><p>The entire region can also be moved around the frozen screenshot.</p><p>For larger changes, <strong>Re-crop</strong> allows the user to draw a completely new capture region.</p><p>This avoids having to cancel the screenshot and start again simply because the initial crop was slightly wrong.</p><hr><h1>Physical Resolution and HiDPI</h1><p>The editor distinguishes between logical screen coordinates and the physical pixel resolution of the captured screenshot.</p><p>When exporting, ii-p3drovfx derives a capture scale from the actual frozen screenshot dimensions.</p><p>The annotated region is then rendered using <code>grabToImage()</code> at the corresponding physical resolution.</p><p>This is particularly important on scaled displays.</p><p>For example, a region selected on a 1.5× monitor can still be exported using the native screenshot pixel resolution rather than producing a lower-resolution logical-size image.</p><hr><h1>Final Actions</h1><p>A Material-style action bar appears next to the selected region.</p><p>It also displays the <strong>physical pixel dimensions</strong> of the final screenshot.</p><p>Available actions include:</p><h2>Copy</h2><p>Renders the annotated screenshot and sends it directly to the Wayland clipboard.</p><p>Shortcut:</p><p><code>Ctrl + C</code></p><h2>Save</h2><p>Saves the screenshot to the configured screenshot directory using a timestamped filename.</p><p>Example:</p><p><code>screenshot-2026-08-11_02.15.30.png</code></p><h2>Save As...</h2><p>Opens a file picker so the destination and filename can be chosen manually.</p><h2>Extract Text</h2><p>Runs OCR against the final screenshot and copies the recognized text to the clipboard.</p><h2>Export</h2><p>Opens additional export actions.</p><h2>Cancel</h2><p>Closes the editor without exporting the screenshot.</p><blockquote></blockquote><hr><h1>OCR — Extract Text</h1><p>OCR is integrated directly into the screenshot workflow.</p><p>Selecting <strong>Extract Text</strong> renders the current screenshot, including the active crop, and processes it using <strong>Tesseract</strong>.</p><p>The editor automatically checks the installed Tesseract languages and uses them for recognition.</p><p>The recognized text is then copied directly to the Wayland clipboard.</p><p>This is useful for extracting text from:</p><ul><li><p>Images</p></li><li><p>Videos</p></li><li><p>Applications where text cannot normally be selected</p></li><li><p>Scanned documents</p></li><li><p>Remote desktop sessions</p></li><li><p>UI elements</p></li></ul><p>The temporary screenshot used for OCR is removed after processing.</p><hr><h1>Reverse Image Search</h1><p>The editor can perform a reverse image search directly from the Export menu.</p><p>The current edited region is:</p><ol><li><p>Rendered into a temporary image</p></li><li><p>Uploaded</p></li><li><p>Converted to a public image URL</p></li><li><p>Passed to the configured image-search engine</p></li><li><p>Opened in the default browser</p></li></ol><p>The image-search base URL is configurable by the shell.</p><p>This allows the screenshot workflow to function similarly to visual-search tools without requiring a separate screenshot application.</p><blockquote><p><strong>Privacy note:</strong> Reverse image search requires uploading the selected image to an external hosting endpoint before it can be passed to the configured search engine.</p></blockquote><hr><h1>Open with Default Application</h1><p>The final edited screenshot can also be opened directly in the system's default image application.</p><p>This is useful when the built-in editor is sufficient for the first pass but additional editing is required afterward.</p><hr><h1>Copy File Path</h1><p>The Export menu can save the screenshot to the configured Screenshot directory and copy the resulting file path directly to the clipboard.</p><p>This is useful for:</p><ul><li><p>Terminal workflows</p></li><li><p>Bug reports</p></li><li><p>Upload dialogs</p></li><li><p>Development tools</p></li><li><p>Markdown documentation</p></li></ul><hr><h1>AI Integration</h1><p>The Region Selector is also connected to ii-p3drovfx's AI workflow.</p><p>One of the supported screenshot actions is <strong>Ask AI</strong>.</p><p>For this action, the selected image is copied and passed into the shell's AI attachment workflow before the AI panel is opened.</p><p>This allows visual information from the desktop to be used as context for the assistant without requiring the user to manually save and attach the screenshot first.</p><p>This is part of the broader ii-p3drovfx AI integration rather than a standalone screenshot feature.</p><blockquote></blockquote><hr><h1>External Editor Fallback</h1><p>The built-in editor is optional.</p><p>If it is disabled, the traditional Edit screenshot action can still send the selected image to an external annotation application.</p><p>The screenshot action system currently supports:</p><ul><li><p><strong>Swappy</strong></p></li><li><p><strong>Satty</strong>, when configured</p></li></ul><p>The selected region is cropped with ImageMagick and piped to the chosen annotation application.</p><p>This means users who prefer an external editor do not need to use the integrated one.</p><hr><h1>Screenshot Preview Overlay</h1><p>ii-p3drovfx includes a second screenshot feature inspired by the compact screenshot preview used on Android and Pixel devices.</p><p>After a capture, a preview can appear near the bottom-left of the relevant monitor.</p><p>It contains:</p><ul><li><p>Screenshot preview</p></li><li><p>Save button</p></li><li><p>Edit button</p></li><li><p>Delete button</p></li></ul><p>The preview automatically adapts its dimensions to the aspect ratio of the captured region.</p><blockquote></blockquote><hr><h2>Save from Preview</h2><p>The <strong>Save</strong> action writes the screenshot to the configured screenshot directory.</p><p>For a normal Region Selector capture, the preview may still point to the complete frozen monitor screenshot together with the crop coordinates.</p><p>In that case, <strong>ImageMagick</strong> crops the correct region before writing the final file.</p><p>For screenshots already rendered by the inline editor, the preview receives the completed image directly.</p><hr><h2>Edit from Preview</h2><p>The <strong>Edit</strong> button opens the screenshot in <strong>Swappy</strong>.</p><p>If the preview represents only a region of the original frozen screenshot, ii-p3drovfx first creates a temporary crop using ImageMagick and then sends that crop to Swappy.</p><p>This provides a second editing opportunity even when the screenshot was initially captured without opening the built-in editor.</p><hr><h2>Delete from Preview</h2><p>The Delete action removes the active screenshot from the Wayland clipboard.</p><p>When available, it also removes the corresponding entry from the shell's <strong>Cliphist</strong> integration.</p><p>This makes the preview behave more like a real screenshot action surface rather than only a visual notification.</p><hr><h2>Auto-dismiss</h2><p>The screenshot preview automatically closes after approximately <strong>6 seconds</strong>.</p><p>The timeout pauses while the mouse is hovering over the preview, giving enough time to choose an action.</p><p>A new screenshot resets the timer.</p><hr><h1>Clipboard Integration</h1><p>The screenshot system is deeply integrated with the Wayland clipboard through <code>wl-copy</code>.</p><p>Depending on the selected workflow, the clipboard may receive:</p><ul><li><p>Screenshot image data</p></li><li><p>OCR text</p></li><li><p>Saved screenshot path</p></li></ul><p>The preview Delete action can also clear the active clipboard image.</p><p>Optional notifications can be enabled when a screenshot is copied.</p><hr><h1>Screenshot Notifications</h1><p>Copy notifications can be enabled from Settings.</p><p>When active, copying a screenshot produces a system notification confirming that the image was placed in the clipboard.</p><p>Screenshot save and OCR operations also provide feedback through desktop notifications.</p><p>Because ii-p3drovfx implements its own notification system, these notifications participate in the same desktop notification workflow as other applications.</p><hr><h1>Screenshot Storage</h1><p>The default screenshot directory is:</p><p><code>~/Pictures/Screenshots</code></p><p>A custom location can be configured from:</p><p><strong>Settings → Screen Capture → Editor &amp; screenshots → Screenshot path</strong></p><p>Saved screenshots receive timestamp-based filenames by default.</p><hr><h1>Screenshot Sound</h1><p>Screenshot actions can trigger the shell's screenshot sound event.</p><p>The sound is dispatched through the shared ii-p3drovfx sound service rather than being hardcoded directly into the selector.</p><p>Recording actions intentionally do not trigger the screenshot shutter sound.</p><hr><h1>Screenshot and Recording Integration</h1><p>The Region Selector is also reused by the screen recording system.</p><p>Its supported actions include:</p><ul><li><p>Screenshot Copy</p></li><li><p>Screenshot Edit</p></li><li><p>Image Search</p></li><li><p>Character Recognition</p></li><li><p>Ask AI</p></li><li><p>Record Region</p></li><li><p>Record Region with Sound</p></li></ul><p>For recording actions, the selected dimensions are passed to the configured recorder.</p><p>If a recording session is already active, the Region Selector can detect it and trigger the recording stop workflow instead.</p><p>Screen recording itself is documented separately in [[Screen Capture &amp; Recording|Screen-Capture-and-Recording]].</p><hr><h1>Configuration</h1><p>Most screenshot behavior can be configured from:</p><p><strong>Settings → Screen Capture</strong></p><h2>Selection</h2><ul><li><p>Show only on focused monitor</p></li><li><p>Window region hints</p></li><li><p>Layer region hints</p></li><li><p>Content region hints</p></li></ul><h2>Google Lens</h2><ul><li><p>Rectangular selection</p></li><li><p>Circle to Search</p></li><li><p>Aim lines</p></li><li><p>Circle stroke width</p></li><li><p>Circle padding</p></li></ul><h2>Editor &amp; screenshots</h2><ul><li><p>Enable built-in right-click screenshot editor</p></li><li><p>Show screenshot preview overlay</p></li><li><p>Show screenshot copy notifications</p></li><li><p>Screenshot save path</p></li></ul><hr><h1>Main Dependencies and Integrations</h1><p>Several external tools are used to extend the screenshot workflow.</p>
-Tool / Service | Purpose
--- | --
-ImageMagick (magick) | Cropping and image processing
-wl-copy | Wayland clipboard integration
-Tesseract | OCR / Extract Text
-Swappy | External screenshot editing
-Satty | Alternative external annotation editor
-xdg-open | Open exported images and search results
-curl | Reverse-image-search upload workflow
-jq | Parse upload responses
-notify-send | Screenshot action feedback
-Cliphist | Clipboard-history cleanup integration
-ii AI service | Attach screenshots to AI conversations
-HyprlandData | Window and layer target detection
+# Screenshot Editor
 
-<p>Some features remain available even when optional dependencies are not installed, while actions requiring a missing external program will naturally depend on that tool being available.</p><hr><h1>Architecture</h1><p>The main implementation is located under:</p><p><code>modules/ii/regionSelector/</code></p><p>Important components include:</p><h3><code>RegionSelector.qml</code></h3><p>Coordinates Region Selector instances and monitor behavior.</p><h3><code>RegionSelection.qml</code></h3><p>Contains the primary selection workflow.</p><p>Responsibilities include:</p><ul><li><p>Frozen screenshot presentation</p></li><li><p>Region selection</p></li><li><p>Window/layer/content targeting</p></li><li><p>Circle selection</p></li><li><p>Screenshot actions</p></li><li><p>Inline editor state</p></li><li><p>Annotation history</p></li><li><p>HiDPI export</p></li><li><p>OCR</p></li><li><p>Export actions</p></li><li><p>AI handoff</p></li><li><p>Screenshot Overlay handoff</p></li></ul><h3><code>annotations/EditorToolbar.qml</code></h3><p>Implements the integrated annotation toolbar.</p><h3><code>annotations/</code></h3><p>Contains reusable annotation rendering components for shapes, lines, text, badges and freehand drawing.</p><h3><code>modules/common/utils/ScreenshotAction.qml</code></h3><p>Builds the commands used for:</p><ul><li><p>Copy</p></li><li><p>External Edit</p></li><li><p>Search</p></li><li><p>OCR</p></li><li><p>Ask AI</p></li><li><p>Region Recording</p></li></ul><h3><code>screenshotOverlay/ScreenshotOverlay.qml</code></h3><p>Creates the lightweight screenshot preview window.</p><h3><code>screenshotOverlay/ScreenshotOverlayContent.qml</code></h3><p>Implements the preview, timeout and Save / Edit / Delete actions.</p><h3><code>ScreenCaptureConfig.qml</code></h3><p>Provides the user-facing screenshot and screen-recording configuration page.</p><hr><h1>Related pages</h1><ul><li><p>[[Home]]</p></li><li><p>[[Sidebar Dashboard|Sidebar-Dashboard]]</p></li><li><p>[[Video Editor|Video-Editor]]</p></li><li><p>[[Screen Capture &amp; Recording|Screen-Capture-and-Recording]]</p></li><li><p>[[Customization]]</p></li><li><p>[[AI Integration|AI-Integration]]</p></li></ul><hr><p><a>← Back to Home</a></p></body></html>
+Taking a screenshot in ii-p3drovfx doesn't mean bouncing between three different apps. The **Region Selector** captures, crops, annotates, extracts text from and exports an image without ever leaving the shell — with OCR, reverse image search, AI image input, Wayland clipboard integration and a Pixel-style preview overlay along for the ride.
+
+The workflow has three parts, usable together or independently:
+
+1. **Region Selector** — picks what to capture
+2. **Inline Screenshot Editor** — annotates and edits the selection
+3. **Screenshot Preview Overlay** — quick actions after the capture
+
+---
+
+## The Region Selector
+
+Here's the first neat trick: when the selector opens, the screen has *already* been captured. You're selecting on top of a frozen frame — so the dimming layer, cursor guides and the selector itself can never leak into your screenshot. The selector can run on the focused monitor only or follow the shell's configured monitor behavior.
+
+### Selecting a region
+
+Drag to select a rectangle, with live dimensions and a cursor guide as you go. Or don't drag at all — just click one of the **smart target regions** the selector suggests as your cursor moves:
+
+* **Windows** — visible Hyprland windows on the active workspace, so you can grab a window without pixel-hunting its borders
+* **Layers** — Wayland layer surfaces (the shell politely excludes its own bar and dock from targeting)
+* **Content regions** — actual image-region detection running against the frozen screenshot, so a picture *inside* a window can become a one-click target
+
+Each hint type toggles independently in **Settings → Screenshots & Recording**.
+
+### Circle to Search
+
+For the image-search workflow there's a circular gesture mode, Google-Lens style: draw a loose circle around what you're curious about and the bounding region feeds the image search action. Stroke width, padding and aim lines are configurable.
+
+---
+
+## The inline editor
+
+With the built-in editor enabled (**Settings → Screenshots & Recording → Enable built-in right-click screenshot editor**), **right-clicking after selecting a region** opens the editor right there on the frozen screenshot — no external annotation app, no round-trip through disk.
+
+### The toolbar
+
+A full annotation kit, inspired by Spectacle but dressed in Material 3:
+
+| Tool | What it does |
+|------|-------------|
+| Selection | Select, move and restyle existing annotations |
+| Re-crop | Draw a brand-new capture region without restarting |
+| Pencil | Freehand drawing |
+| Highlighter | Translucent freehand highlights |
+| Line / Arrow | Straight lines and directional arrows |
+| Rectangle / Circle / Star | Shape annotations — optionally **filled** with the current color instead of outlined |
+| Text | Editable text placed on the image |
+| Number badge | Auto-numbered markers — perfect for tutorials and bug reports |
+| Blur / Pixelate | Privacy tools (see below) |
+
+A preset color palette and thickness presets (2 / 4 / 8 px) sit right in the toolbar. Changing color or thickness while an annotation is selected restyles it in place.
+
+### Privacy: blur and pixelate
+
+Two separate tools for hiding sensitive content: **Blur** applies a soft smoothed effect, **Pixelate** replaces detail with blocks. Both offer three strength levels — deliberately independent from the line-thickness setting, so the painted area and the processing intensity are separate decisions.
+
+### Annotations stay editable
+
+Nothing is baked in while you work. Annotations live as structured objects: select one and you can move, delete, recolor, restyle or resize it, with a visible selection outline and delete control. The editor keeps its own history — **Ctrl+Z** to undo, **Ctrl+Shift+Z** or **Ctrl+Y** to redo, plus toolbar buttons — covering drawing, deleting, moving and restyling alike.
+
+### The crop stays editable too
+
+Even mid-annotation, the region can be resized with four corner handles, four edge handles and full-length draggable edges, or moved entirely. Got it badly wrong? **Re-crop** draws a fresh region without throwing away your session.
+
+### HiDPI done right
+
+The editor keeps logical screen coordinates and physical pixel resolution separate. On export it derives the real capture scale from the frozen screenshot's dimensions and renders through `grabToImage()` at physical resolution — so a region selected on a 1.5× monitor exports at native pixels, not a fuzzy logical-size image.
+
+---
+
+## Exporting
+
+A Material action bar appears next to the region, showing the final screenshot's physical dimensions:
+
+* **Copy** (`Ctrl+C`) — renders the annotated image straight to the Wayland clipboard
+* **Save** — timestamped file (e.g. `screenshot-2026-08-11_02.15.30.png`) in the screenshot directory
+* **Save As…** — pick the destination yourself
+* **Extract Text** — OCR (see below)
+* **Export** — more actions: open in the default image app, save-and-copy the file path (great for terminals, bug reports and markdown), reverse image search
+* **Cancel** — no harm done
+
+### OCR — Extract Text
+
+**Extract Text** renders the current crop and runs it through **Tesseract**, automatically using whichever language packs you have installed, then copies the recognized text to the clipboard. Brilliant for text in images, videos, un-selectable UI, scans and remote desktop sessions. The temporary OCR image is cleaned up afterward.
+
+### Reverse image search
+
+From the Export menu, the edited region is rendered, uploaded, turned into a public URL and handed to the configured image-search engine in your browser.
+
+> **Privacy note:** reverse image search necessarily uploads the selected image to an external hosting endpoint first. Don't use it on anything you wouldn't want leaving your machine.
+
+### Ask AI
+
+One of the selector's actions is **Ask AI**: the selected image is dropped straight into the shell's AI attachment workflow and the AI panel opens with it as context — no manual save-and-attach. See [[AI Integration|AI-Integration]].
+
+### Prefer an external editor?
+
+The built-in editor is optional. The classic *Edit* action pipes the region (cropped via ImageMagick) to **Swappy**, or **Satty** when configured.
+
+---
+
+## The Screenshot Preview Overlay
+
+After a capture, a compact preview — very Pixel-like — slides in near the bottom-left of the monitor, shaped to the aspect ratio of what you captured, with three actions:
+
+* **Save** — writes to the screenshot directory (cropping via ImageMagick first when the preview still references the full frozen frame + crop coordinates; editor-rendered images are saved as-is)
+* **Edit** — opens the shot in Swappy (again cropping first if needed) — a second chance at editing even when you skipped the inline editor
+* **Delete** — removes the screenshot from the Wayland clipboard, and from the Cliphist history when available
+
+It dismisses itself after **6 seconds** — but the timer pauses while you hover, and a new screenshot resets it.
+
+---
+
+## Clipboard, notifications, sounds and storage
+
+* The whole system speaks Wayland clipboard via `wl-copy` — image data, OCR text or a saved file path depending on the action, with optional copy-confirmation notifications (rendered by the shell's own [[notification system|Notifications]]).
+* Screenshots trigger the shell's shutter **sound event** through the shared sound service; recordings deliberately don't.
+* Default storage is `~/Pictures/Screenshots`, configurable in **Settings → Screenshots & Recording**.
+
+## One selector, many jobs
+
+The same Region Selector also powers screen recording: its actions include Screenshot Copy, Screenshot Edit, Image Search, Character Recognition, Ask AI, **Record Region** and **Record Region with Sound**. If a recording is already running, invoking it triggers the stop workflow instead. Recording itself is covered in [[Screen Capture & Recording|Screen-Capture-and-Recording]].
+
+---
+
+## Dependencies
+
+| Tool | Used for |
+|------|----------|
+| ImageMagick (`magick`) | Cropping and image processing |
+| `wl-copy` | Wayland clipboard |
+| Tesseract | OCR / Extract Text |
+| Swappy / Satty | External editing |
+| `curl` + `jq` | Reverse-image-search upload |
+| `xdg-open` | Opening exports and search results |
+| Cliphist | Clipboard-history cleanup |
+
+Features degrade gracefully — anything that needs a missing tool simply requires installing it, without breaking the rest of the workflow.
+
+---
+
+## Under the hood
+
+The implementation lives in `modules/ii/regionSelector/`:
+
+| File | Role |
+|------|------|
+| `RegionSelector.qml` | Instance coordination and monitor behavior |
+| `RegionSelection.qml` | The main workflow: frozen frame, selection, window/layer/content targeting, circle mode, editor state, history, HiDPI export, OCR, export actions, AI handoff |
+| `annotations/EditorToolbar.qml` | The annotation toolbar |
+| `annotations/*AnnotationComponent.qml` | One component per annotation type (rect, circle, star, line, arrow, pencil, text, number badge) plus the shared `AnnotationModel` |
+| `modules/common/utils/ScreenshotAction.qml` | Builds the commands for copy, external edit, search, OCR, Ask AI and region recording |
+| `modules/ii/screenshotOverlay/` | The preview overlay window, its timeout and Save/Edit/Delete actions |
+
+---
+
+## Related pages
+
+* [[Screen Capture & Recording|Screen-Capture-and-Recording]]
+* [[Video Editor|Video-Editor]]
+* [[AI Integration|AI-Integration]]
+* [[Notifications]]
+* [[Sidebar Dashboard|Sidebar-Dashboard]]
+
+[← Back to Home](Home)
