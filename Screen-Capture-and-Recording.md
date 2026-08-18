@@ -4,6 +4,18 @@ Capturing your screen in ii-p3drovfx is one continuous pipeline: the same [[Regi
 
 This page covers the *recording* half. Screenshots and annotation live on the [[Screenshot Editor|Screenshot-Editor]] page.
 
+## Record something right now
+
+| Keys | Action |
+|------|--------|
+| **Ctrl + Alt + R** | Record the full screen (no sound) |
+| **Super + Shift + Alt + R** | Record the full screen **with** system audio |
+| **Super + Shift + R** | Record a region — select it like a screenshot |
+
+Press the same keys (or the Bar's recording indicator, or the Dashboard's *Screen Record* toggle) to **stop**. While recording, the Bar shows a red indicator with **pause/resume** at hand, and when you stop, a *"Recording finished — edit it?"* prompt offers the [[Video Editor|Video-Editor]] for a quick trim.
+
+Recordings land in your configured video path (**Settings → Screenshots & Recording**), where you can also switch the backend, codec and frame rate — read on for that.
+
 ---
 
 ## Starting a recording

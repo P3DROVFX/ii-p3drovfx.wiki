@@ -2,6 +2,15 @@
 
 ii-p3drovfx doesn't *use* a notification daemon — it **is** one. The shell implements the freedesktop notification service itself (via Quickshell's notification stack), which is why notifications feel native everywhere: popups, the Dashboard, the Dynamic Island, the lock screen and the dock all draw from the same live model, with grouping, history and privacy rules applied consistently.
 
+> Don't install mako, dunst or swaync alongside — two daemons would fight over the same D-Bus name.
+
+## Everyday moves
+
+* **See what you missed** — press **Super + N**: the notification list lives in the middle of the Dashboard. Dismiss one, a whole app group, or everything.
+* **Silence popups** — the *silent* quick toggle in the Dashboard turns on Do Not Disturb; notifications keep collecting quietly for later.
+* **Move or retune popups** — Settings (**Super + I**) → **Notifications**: position, timeout, zoom, monitor pinning.
+* **Notifications while locked** — off by default; opt in under the Lock Screen settings, ideally with *redacted* privacy mode. Details [below](#lock-screen-notifications).
+
 ---
 
 ## Where notifications appear

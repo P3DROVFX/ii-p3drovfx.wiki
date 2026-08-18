@@ -6,9 +6,20 @@ Your phone and your desktop stop being strangers. ii-p3drovfx builds a full phon
 
 ---
 
+## Getting connected
+
+1. **On the phone:** install the **KDE Connect** app (Play Store or F-Droid) and put the phone on the same network as your desktop.
+2. **On the desktop:** open the left sidebar (**Super + B**) and switch to the **Phone tab** — it's enabled by default. Pair the phone when it appears. From here you already get battery, notifications, ping, *Find my phone*, file sending and filesystem browsing.
+3. **For screen mirroring / App Mode:** enable *Developer options* → *USB debugging* on the phone, install `adb` + `scrcpy` on the desktop, and connect over USB once (wireless ADB can take over afterward — the shell resolves the phone's IP through KDE Connect automatically).
+4. **For webcam / microphone:** install the **DroidCam** app on the phone and `droidcam` on the desktop, then flip the toggle on the matching feature page.
+
+The Phone tab's **install guide popup** walks through the phone-side pieces if you'd rather be led.
+
+---
+
 ## The Phone tab
 
-Enable it under the sidebar policies (**Phone: Yes**) and the left sidebar gains a phone hub: a header with your device's status, an actions row, navigation cards for each feature page, and optional **peripheral cards** (battery levels for paired earbuds — Galaxy Buds and Soundcore are both supported by dedicated services).
+The left sidebar's phone hub: a header with your device's status, an actions row, navigation cards for each feature page, and optional **peripheral cards** (battery levels for paired earbuds — Galaxy Buds and Soundcore are both supported by dedicated services). If you don't see the tab, it's toggled in **Settings → Sidebars → Sidebar Policies Visibility**.
 
 ## KDE Connect
 

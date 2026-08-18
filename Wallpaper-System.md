@@ -2,6 +2,14 @@
 
 In ii-p3drovfx the wallpaper isn't a static picture behind everything — it's the heart of the desktop. It generates your color scheme, moves with your workspaces, carries your [[Desktop Widgets|Desktop-Widgets]], zooms away when the Overview opens, can be a looping video or a full Steam Wallpaper Engine scene, and even turns into a music-video stage when you're listening to something good.
 
+## How to change your wallpaper
+
+* **Ctrl + Super + T** — open the Wallpaper Selector and pick one. The Material palette regenerates from the image automatically.
+* **Ctrl + Super + Alt + T** — feeling lucky: a random one from your collection.
+* Pick a **video file** in the selector and it plays as your background (needs `mpvpaper`).
+* Want a Steam Wallpaper Engine scene? See [Wallpaper Engine](#wallpaper-engine) below.
+* **Super + Z** — toggle [Media Mode](#media-mode), the full-screen now-playing experience.
+
 ---
 
 ## Picking a wallpaper
@@ -35,7 +43,7 @@ The wallpaper (and the widget canvas riding on it) shifts with what you do:
 
 * **Blur when windows open** — the wallpaper blurs (configurable radius) as soon as a workspace has windows, keeping empty desktops crisp and busy ones calm
 * **Gradient blur** — a directional gradient blur band (e.g. top-to-bottom) for that frosted-edge look
-* **Workspace blur, zoom-out animations** — when the [[Overview|Overview-and-Workspaces]] or Cheat Sheet opens, the desktop can pull away beneath the UI (three styles; details on the Overview page)
+* **Workspace blur, zoom-out animations** — when the [[Overview|Overview-and-Workspaces]] or Cheat Sheet opens, the desktop can pull away beneath the UI (eight styles; details on the Overview page)
 
 Large wallpapers are downscaled smartly (`scaleLargeWallpapers`), and the whole background can hide while a fullscreen app runs.
 
