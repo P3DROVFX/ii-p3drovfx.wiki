@@ -81,6 +81,7 @@ So yes — hand-editing is safe *and* survivable.
 | `localsend`, `googleDrive` | LocalSend sharing; Google Drive integration |
 | `phone` | KDE Connect, contacts, scrcpy (+ App Mode), webcam, microphone |
 | `resources`, `appStats` | Resource-monitor polling; per-app usage & energy sampling |
+| `modes` | Modes & Routines: the definitions themselves plus banner, pills, grace period and game detection — see [[Modes & Routines\|Modes-and-Routines]] |
 | `hyprland`, `interactions`, `tiling` | Hyprland options managed by the shell; scrolling behavior & touch gestures; Tiling Assistant zones/detection/co-resize |
 | `screenRecord`, `screenSnip`, `regionSelector` | Recorder backend & encoding; snip save path; selection hints, Circle-to-Search, annotation editor |
 | `media`, `lyricsService`, `musicRecognition`, `mediaDownloader` | Player filtering/priority, lyrics, songrec, yt-dlp downloader |
@@ -98,7 +99,7 @@ So yes — hand-editing is safe *and* survivable.
 
 ## The Settings app
 
-30+ pages, registered in `modules/common/SettingsPageRegistry.qml`: Colors & Themes, Bar, Background, Interface & Fonts, Presets, Sidebars, Dock, Workspaces, Overview, Desktop Widgets, Dynamic Island, Overlays & OSD, Screenshots & Recording, Notifications, Launcher, Clipboard, Cheat Sheet, Windows, Window Tiling, Displays, Touch & Gestures, Media & Music, Language & Time, Weather, AI Assistant, Accounts & Backup, Sound & Alerts, Power & Battery, App Usage, Devices & Phone, Privacy & Content, Lock Screen, About & Updates, User Profile.
+30+ pages, registered in `modules/common/SettingsPageRegistry.qml`: Colors & Themes, Bar, Background, Interface & Fonts, Presets, Sidebars, Dock, Workspaces, Overview, Desktop Widgets, Dynamic Island, Overlays & OSD, Screenshots & Recording, Notifications, Launcher, Clipboard, Cheat Sheet, Windows, Window Tiling, Displays, Touch & Gestures, Media & Music, Language & Time, Weather, AI Assistant, Accounts & Backup, Sound & Alerts, Power & Battery, App Usage, Modes & Routines, Devices & Phone, Privacy & Content, Lock Screen, About & Updates, User Profile.
 
 The Settings **search** indexes all of it and jumps straight to (and highlights) the matching card — usually faster than remembering which page a toggle lives on.
 

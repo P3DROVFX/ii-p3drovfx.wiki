@@ -89,6 +89,7 @@ The interconnected modules that complete the desktop:
 * **[[Notifications]]** — the shell *is* the notification daemon: popups, history, DND and lock-screen privacy rules
 * **[[Screen Capture & Recording|Screen-Capture-and-Recording]]** — wf-recorder or OBS backends, region + audio capture, pause/resume
 * **[[Phone Integration|Phone-Integration]]** — KDE Connect, scrcpy App Mode, phone-as-webcam/mic, contacts
+* **[[Modes & Routines|Modes-and-Routines]]** — named setups that apply a bundle of settings and put them back, plus if-this-then-that routines driven by schedules, apps, games, battery, networks and devices
 * **[[AI Integration|AI-Integration]]** — a built-in assistant with multiple providers, local models, tools that can edit your config, and a usage dashboard
 * **[[System Integration|System-Integration]]** — audio, networking, Bluetooth, power, displays, polkit and everything else the shell wires into
 
@@ -116,6 +117,7 @@ The interconnected modules that complete the desktop:
 
 * [[System Integration|System-Integration]]
 * [[Phone Integration|Phone-Integration]]
+* [[Modes & Routines|Modes-and-Routines]]
 * [[AI Integration|AI-Integration]]
 * [[Screen Capture & Recording|Screen-Capture-and-Recording]]
 * [[Notifications]]

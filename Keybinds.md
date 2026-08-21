@@ -31,6 +31,7 @@ Each bind can carry a `description` — that's what the Cheat Sheet displays. Ma
 | **Super + /** | Toggle Cheat Sheet |
 | **Super + I** | Toggle Settings |
 | **Super + U** | Toggle app usage stats |
+| **Super + Y** | Toggle Modes & Routines manager |
 | **Super + K** | Toggle on-screen keyboard |
 | **Super + M** | Toggle media controls |
 | **Super + Z** | Toggle Media Mode |
