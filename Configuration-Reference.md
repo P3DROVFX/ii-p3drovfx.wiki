@@ -21,6 +21,8 @@ Everything the Settings app touches — and a fair amount it doesn't — lives i
 | `~/.config/illogical-impulse/widget_extensions.json` | Third-party [[widget extension|Desktop-Widgets]] metadata and settings |
 | `~/.local/state/quickshell/user/generated/` | Generated Material colors (`colors.json`, lockscreen colors, backups) — the wallpaper-theming output |
 | `~/.config/quickshell/ii/.env` | API credentials fallback (Gmail, TickTick) — see `.env.example`; the preferred store is the **system keyring** |
+| `~/.config/hypr/custom/*.lua` | Your Hyprland overrides. **Settings → Hyprland** writes into a fenced block at the end of these — see [[Hyprland Settings|Hyprland-Settings]] |
+| `~/.local/state/quickshell/hyprland-backups/` | Backups taken before every write to `custom/*.lua` |
 
 ## How persistence works
 
@@ -112,6 +114,7 @@ API keys and tokens (TickTick, Gmail, AI providers) belong in the **system keyri
 ## Related pages
 
 * [[Customization]] — the guided tour of the main options
+* [[Hyprland Settings|Hyprland-Settings]] — the compositor's own settings, which live in Lua rather than in `config.json`
 * [[Architecture]] — how Config fits into the shell
 * [[Known Issues|Known-Issues]]
 

@@ -15,6 +15,8 @@ Each bind can carry a `description` — that's what the Cheat Sheet displays. Ma
 
 **To customize:** don't edit `hyprland/keybinds.lua` (updates will overwrite it). Put your own binds in `~/.config/hypr/custom/keybinds.lua` — it's loaded automatically after the defaults, along with `custom/variables.lua`, `custom/general.lua`, `custom/rules.lua`, `custom/execs.lua` and `custom/env.lua`.
 
+**Or don't touch a file at all:** **Settings → Hyprland → Shortcuts** lists every bind on the system, says which file each one came from, and can change any of them — including the stock ones — writing the result into `custom/keybinds.lua` for you. See [[Hyprland Settings|Hyprland-Settings]].
+
 > Requires **Hyprland 0.56.1+** (the Lua config system is native Hyprland).
 
 ---

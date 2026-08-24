@@ -125,6 +125,7 @@ The interconnected modules that complete the desktop:
 ### Reference
 
 * [[Configuration Reference|Configuration-Reference]]
+* [[Hyprland Settings|Hyprland-Settings]]
 * [[Keybinds]]
 * [[Architecture]]
 * [[Known Issues|Known-Issues]]
