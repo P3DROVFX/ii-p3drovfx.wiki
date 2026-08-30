@@ -49,6 +49,7 @@ Each bind can carry a `description` — that's what the Cheat Sheet displays. Ma
 
 | Keys | Action |
 |------|--------|
+| **Super + Shift + E** | Edit desktop layout ([[Edit Mode|Edit-Mode]]) |
 | **Super + Shift + S** | Screen snip (Region Selector) |
 | **Print** | Full-screen screenshot → clipboard |
 | **Ctrl + Print** | Full-screen screenshot → clipboard + file |

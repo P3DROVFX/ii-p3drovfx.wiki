@@ -70,7 +70,7 @@ The Settings app exposes a huge portion of the shell: Material You palettes from
 
 Widgets live directly on the wallpaper: dozens of clocks, media players, weather cards, calendars, photos, device batteries, system controls and utilities — draggable, snappable, theme-aware, monitor-aware and lock-screen-aware. A **Widget Extension** system installs third-party widgets straight from GitHub.
 
-**[[Explore Desktop Widgets|Desktop-Widgets]]**
+**[[Explore Desktop Widgets|Desktop-Widgets]]** · **[[Edit Mode|Edit-Mode]]** — arrange widgets, bar, dock and lock screen in place
 
 <p align="center">
   <img alt="image" src="https://github.com/user-attachments/assets/cb5e40e2-b97d-49ce-838c-0b841f0400ea" />
@@ -105,6 +105,7 @@ The interconnected modules that complete the desktop:
 * [[Video Editor|Video-Editor]]
 * [[Customization]]
 * [[Desktop Widgets|Desktop-Widgets]]
+* [[Edit Mode|Edit-Mode]]
 
 ### Interface
 
