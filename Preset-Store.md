@@ -110,7 +110,7 @@ Publishing then creates the repository, tags it with `ii-p3drovfx-preset`, and p
 | Shipped | Never shipped |
 |---------|---------------|
 | Your settings, with keys, tokens, folders and monitor names stripped out | API keys, saved networks, paired devices and contacts |
-| The wallpaper and the sidebar banner, if the preset has them | Your profile picture, name and greeting |
+| The wallpaper and the sidebar banner, if the preset has them | Your profile picture, name, greeting and weather location |
 | The screenshots you took | Anything from the keyring or `.env` |
 
 The export sanitizer runs on the way out *and* on the way in, so a preset published from a raw configuration cannot hand its author's tokens to whoever installs it.
