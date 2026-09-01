@@ -51,8 +51,8 @@ If none of that is present, the dialog says so plainly: *Nothing in this preset 
 **Applying never replaces your configuration.** The preset is layered over what you already have, and anything tied to this machine is kept as it is:
 
 * API keys, saved networks, paired devices and contacts — never taken from a preset
-* Your profile picture, name and greeting — never taken from a preset
-* Monitor names, save folders and other local paths — kept as yours
+* Your profile picture, name, greeting and weather location — never taken from a preset
+* Monitor names, save folders, phone addresses and other local paths — kept as yours
 
 Your current settings are also snapshotted first, so the **Undo preset** button that appears afterwards puts everything back exactly as it was before.
 
@@ -111,9 +111,18 @@ Publishing then creates the repository, tags it with `ii-p3drovfx-preset`, and p
 |---------|---------------|
 | Your settings, with keys, tokens, folders and monitor names stripped out | API keys, saved networks, paired devices and contacts |
 | The wallpaper and the sidebar banner, if the preset has them | Your profile picture, name, greeting and weather location |
-| The screenshots you took | Anything from the keyring or `.env` |
+| The screenshots you took | Phone addresses, account names and hardware ids |
+| | Anything from the keyring or `.env` |
 
 The export sanitizer runs on the way out *and* on the way in, so a preset published from a raw configuration cannot hand its author's tokens to whoever installs it.
+
+**Review what will be published** — the button under that list — is how you check it rather than take its word. It opens everything that would be uploaded, before the repository exists:
+
+* the files and their sizes
+* the settings the sanitizer took out, by name
+* values that survived and still read like an address, an account or a command
+* the warning people will be shown when they install it
+* every setting that would ship, with a search box — type your own city, your name or a folder you recognise and see for yourself
 
 ### Pushing an update
 
@@ -208,6 +217,7 @@ python3 preset_store.py install octocat/midnight [--name NAME] [--force]
 python3 preset_store.py check-updates
 python3 preset_store.py pull Midnight
 python3 preset_store.py diff Midnight [--incoming]
+python3 preset_store.py preview Midnight    # everything publishing would upload
 
 python3 preset_store.py publish Midnight --description "..." [--notes "..."] \
     [--repo NAME] [--private] [--screenshot PATH]...

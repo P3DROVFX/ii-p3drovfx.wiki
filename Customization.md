@@ -134,7 +134,7 @@ The Dashboard header independently chooses what to display: profile image / dist
 
 The **Preset Manager** (Settings → Presets) captures your visual setup — bar layout, sidebar setup, widgets, dock, appearance, everything aesthetic — plus a copy of the active wallpaper when it's a local file. Presets live in `~/.config/illogical-impulse/presets/`.
 
-* **Load** — layers the preset over your current configuration and re-runs the wallpaper/color pipeline with whichever color engine the preset was saved with. A preset is a complete desktop personality, not just a color theme. It never replaces your whole config: anything tied to this machine — monitor names, save folders, accounts, keys, your profile, your weather location and units — stays yours.
+* **Load** — layers the preset over your current configuration and re-runs the wallpaper/color pipeline with whichever color engine the preset was saved with. A preset is a complete desktop personality, not just a color theme. It never replaces your whole config: anything tied to this machine — monitor names, save folders, accounts, keys, your profile, your phone, your weather location and units — stays yours.
 * **Undo** — puts everything back to the snapshot taken just before the last preset was applied.
 * **Export** — produces a shareable `.zip` with a *sanitized* `config.json` (machine-specific paths handled safely) and the wallpaper when available.
 * **Import** — accepts `.zip` or bare `.json`, sanitized on the way in.
