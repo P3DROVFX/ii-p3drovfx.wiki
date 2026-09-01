@@ -15,7 +15,7 @@ Leave with **Escape**, the same shortcut, or the **Done** button. Escape steps b
 | **Dock** | Drag icons to reorder pinned apps; drop one on the drawer to unpin. Add pinned apps from the drawer's **Dock** section. |
 | **Lock screen** | Switch the tab above the card to **Lockscreen**. The card renders your real lock screen — wallpaper treatment, blur, islands and the lock palette — without starting any authentication. Widgets moved here keep a lock-only position; the drawer's **Lock screen** section toggles which islands show and which widgets appear on the lock. Drag the icons inside an island to reorder it (the password field stays put). **Use desktop layout** forgets the lock-only positions. |
 
-Right-clicking an empty stretch of the **bar** or the **wallpaper** opens a small menu (Widgets, Edit layout / Done editing, Settings — the wallpaper one also offers **Wallpaper & style**), in and out of the mode.
+Right-clicking an empty stretch of the **bar** or the **wallpaper** opens a small menu, in and out of the mode. Its first row goes straight into the mode with the drawer already open on whatever you clicked — **Desktop widgets** from the wallpaper, **Bar widgets** from the bar — and clicking it again while the mode is on just swaps the drawer to the other catalogue. Under it sit **Edit layout** / **Done editing** and **Settings**; the wallpaper's menu also offers **Wallpaper & style**.
 
 ---
 
