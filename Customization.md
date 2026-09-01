@@ -134,12 +134,17 @@ The Dashboard header independently chooses what to display: profile image / dist
 
 The **Preset Manager** (Settings → Presets) captures your visual setup — bar layout, sidebar setup, widgets, dock, appearance, everything aesthetic — plus a copy of the active wallpaper when it's a local file. Presets live in `~/.config/illogical-impulse/presets/`.
 
-* **Load** — replaces the active configuration and re-runs the wallpaper/color pipeline with whichever color engine the preset was saved with. A preset is a complete desktop personality, not just a color theme.
+* **Load** — layers the preset over your current configuration and re-runs the wallpaper/color pipeline with whichever color engine the preset was saved with. A preset is a complete desktop personality, not just a color theme. It never replaces your whole config: anything tied to this machine — monitor names, save folders, accounts, keys, your profile — stays yours.
+* **Undo** — puts everything back to the snapshot taken just before the last preset was applied.
 * **Export** — produces a shareable `.zip` with a *sanitized* `config.json` (machine-specific paths handled safely) and the wallpaper when available.
 * **Import** — accepts `.zip` or bare `.json`, sanitized on the way in.
 * **Delete** — removes the preset and its wallpaper copy.
 
+Before a preset is applied you are shown what it would change — any settings that can run commands, widen assistant permissions or redirect servers — so a shared preset is never a blind swap.
+
 Great for sharing setups — or for keeping a "safe" configuration to come back to after a wild experiment.
+
+**Presets are also a store.** Publishing one puts it on GitHub under the `ii-p3drovfx-preset` topic, where everyone else's shell can find and install it — and update it later. → **[[Preset Store|Preset-Store]]**
 
 **Presets are strictly visual.** Applying or exporting one never touches your durable personal data: search aliases and Google Drive backup settings live separately in `~/.local/state/quickshell/states.json`, and API credentials (AI keys, Gmail and TickTick OAuth) live in the **GNOME Keyring**. The export sanitizer additionally strips anything that looks like a token or secret and rewrites machine-specific home paths — so a shared preset can't leak who you are or overwrite what you've set up.
 
@@ -168,6 +173,7 @@ ii-p3drovfx doesn't expose a thousand disconnected knobs. Major components share
 
 ## Related pages
 
+* [[Preset Store|Preset-Store]]
 * [[Bar & Dynamic Island|Bar-and-Dynamic-Island]]
 * [[Sidebar Dashboard|Sidebar-Dashboard]]
 * [[Desktop Widgets|Desktop-Widgets]]

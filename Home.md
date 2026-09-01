@@ -58,7 +58,7 @@ Screen recording ends with a friendly "edit it?" prompt: preview, trim, crop (wi
 
 The Settings app exposes a huge portion of the shell: Material You palettes from your wallpaper, light/dark schedules, transparency and blur, animation speed, typography roles, themed icons, bar layouts and Dynamic Island variants, sidebar layouts, desktop widgets, and full-setup **Presets** you can export and share. Most components re-theme themselves automatically when your palette changes.
 
-**[[Explore Customization|Customization]]**
+**[[Explore Customization|Customization]]** · **[[Preset Store|Preset-Store]]** — install whole setups from GitHub, and publish your own
 
 <p align="center">
   <img alt="image" src="https://github.com/user-attachments/assets/b08484f7-78f3-4845-9908-dadc47839f87" />
@@ -104,6 +104,7 @@ The interconnected modules that complete the desktop:
 * [[Screenshot Editor|Screenshot-Editor]]
 * [[Video Editor|Video-Editor]]
 * [[Customization]]
+* [[Preset Store|Preset-Store]]
 * [[Desktop Widgets|Desktop-Widgets]]
 * [[Edit Mode|Edit-Mode]]
 

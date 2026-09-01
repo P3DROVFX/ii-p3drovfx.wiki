@@ -16,7 +16,8 @@ Everything the Settings app touches — and a fair amount it doesn't — lives i
 |------|---------------|
 | `~/.config/illogical-impulse/config.json` | **The** config file — every persistent preference (`Config.options.*`) |
 | `~/.local/state/quickshell/states.json` | Durable state (`Persistent.states.*`): remembered tabs, layout memory, search aliases, Google Drive settings — survives preset changes and config resets |
-| `~/.config/illogical-impulse/presets/` | Saved [[Presets|Customization]] (config snapshots + wallpaper copies) |
+| `~/.config/illogical-impulse/presets/` | Saved [[Presets|Customization]] (config snapshots + wallpaper copies), plus `.active` — the preset your settings currently come from |
+| `~/.config/illogical-impulse/preset-store/` | Git clones behind installed and published [[store presets|Preset-Store]], and `links.json` |
 | `~/.config/illogical-impulse/workspace_profiles/` | [[Workspace Profiles|Overview-and-Workspaces]], one JSON per profile |
 | `~/.config/illogical-impulse/widget_extensions.json` | Third-party [[widget extension|Desktop-Widgets]] metadata and settings |
 | `~/.local/state/quickshell/user/generated/` | Generated Material colors (`colors.json`, lockscreen colors, backups) — the wallpaper-theming output |
