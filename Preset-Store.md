@@ -62,6 +62,8 @@ Your current settings are also snapshotted first, so the **Undo preset** button 
 
 The Store tab checks the presets you installed against their repositories and badges the ones with something new. Updating is **pull only** — a new version is downloaded, never applied behind your back:
 
+Take an update from either side: the **Store** tab badges the card and its details carry an **Update** button, and in **My presets** the preset's own button turns into a download arrow.
+
 * For a preset you are not currently using, the new version simply lands in your list, ready for whenever you want it.
 * For the preset your settings actually came from, the shell says so — *This is the preset your settings came from, and a new version of it was just downloaded* — and offers to apply it, going through the same inspection dialog as any other apply.
 
@@ -172,8 +174,8 @@ A preset repository is anything carrying a valid `preset.json` at its root. Publ
 | `author`, `description` | no | Shown in the store; the author falls back to the repository owner |
 | `version` | no | Semantic version, used to work out what an update contains |
 | `configVersion` | no | The shell schema this preset was written against — see [Version compatibility](#version-compatibility) |
-| `wallpaper`, `banner` | no | Images shipped alongside. A `wallpaper.*` or `banner.*` at the repo root is picked up even when unlisted |
-| `screenshots` | no | Up to 6 images, shown before installing |
+| `wallpaper`, `banner` | no | Images shipped alongside, 25 MB each at most. A `wallpaper.*` or `banner.*` at the repo root is picked up even when unlisted |
+| `screenshots` | no | Up to 6 images, shown before installing, 8 MB each at most |
 | `changelog` | no | Newest first; `{version, date, notes}`, and empty notes are allowed |
 
 **Repository layout:**
@@ -248,6 +250,8 @@ Deleting an installed preset from the UI removes its link too. Deleting the file
 **The store is empty or search fails.** GitHub rate-limits anonymous search to 10 queries a minute. Signing in raises it to 30. *Refresh* after a minute.
 
 **A preset I just published does not show up.** GitHub's search index takes a few minutes to pick up a new repository. The Published tab shows it immediately regardless, and *Open on GitHub* confirms the topic was set.
+
+**Publishing refuses because the wallpaper is too large.** A preset may ship 25 MB of wallpaper and 25 MB of banner. This is checked before the repository is created, because git keeps every version of a binary forever — an enormous wallpaper is a clone everyone who installs the preset pays for, on every release. Shrink it, save the preset again, and publish.
 
 **Publishing says it needs the GitHub CLI.** Press *Install it and sign in* and let the terminal do it. Without the `repo` scope the token cannot create repositories, and the shell says exactly that rather than failing at the push.
 
