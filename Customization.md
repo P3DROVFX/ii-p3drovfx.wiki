@@ -72,7 +72,7 @@ Your Material palette doesn't have to stop at the screen edge. With **OpenRGB in
 
 * **System rounding** — one global corner radius slider (`0–48 px`) that reshapes most of the shell at once, since components share `Appearance.rounding` tokens. Setting it to `0` enables **sharp mode**, which can also zero Hyprland's window rounding to match.
 * **Animation speed** — a global multiplier from **0.25× (fast) to 2.5× (slow)**, applied to everything using the shared Appearance motion system. Snappy, stock Material, or leisurely — your choice.
-* **App launch animation** — the zoom-in applied to newly launched windows, with configurable start size, speed and curve.
+* **App launch animation** — applied to newly launched windows: either the **scale** zoom-in (configurable start size, speed and curve) or a **slide** with a direction of your choosing (`Config.options.appearance.appLaunchAnimation.style` / `slideDirection`). Switching to slide needs an up-to-date `hyprland/general.lua`.
 * **Small touches** — colorful scrollbars, scroll animations, and scroll fade masks are individually toggleable.
 
 ---
@@ -106,14 +106,19 @@ An experimental favorite: ii-p3drovfx can take a base icon theme (e.g. Papirus),
 Under **Settings → Windows**:
 
 * **Transparency** — a master toggle, plus *automatic* mode that derives transparency from the active wallpaper colors, or manual background/content transparency values. Popup transparency is separate. Blur size and ignore-alpha are adjustable — and yes, heavy blur costs GPU and battery.
+* **Advanced blur options** — Hyprland's own blur knobs without leaving Settings: *blur passes*, *noise*, *contrast*, *brightness* and *vibrancy*; *keep blur strength when windows fade*, *optimize blur rendering*, *X-ray blur for floating windows*, *blur behind special workspaces*; and whether application menus and input-method popups blur. Game Mode can still switch blur off temporarily.
 * **Gaps** — Hyprland `gaps_in` / `gaps_out` straight from the shell.
 * **Borders** — disable entirely, set a width, and pick which Material role the active border follows (primary, secondary, tertiary, primary container or surface) so window decorations always match the palette.
 
 ---
 
+## Desktop widget transparency
+
+**Settings → Desktop Widgets → Transparent widget backgrounds** adjusts the background tint of *all* desktop widgets at once — palette and album-art colours included — while text and images keep their opacity, with a **Widget background opacity** slider next to it (`Config.options.background.widgets.tintOpacityEnabled`, `tintOpacity`). Newer widgets such as the **iOS clock** join the [[widget catalogue|Desktop-Widgets]] with their own settings page.
+
 ## The Dock
 
-The Dock has its own Settings page covering behavior (focused-monitor-only, smart auto-grouping, monitor isolation, hover-to-reveal, pinned-on-startup), content (media widget, weather, notification badges, dividers, overview/pin/trash buttons), and looks (icon tinting, inactive dimming, spacing, corner radii, and a macOS-style magnification with adjustable intensity). Window previews and app-name tooltips are mutually exclusive — pick your favorite. Dock icons can also be cropped with Material shape masks: circle, pill, diamond, pentagon, heart, cookies, clovers, bursts, flower, puffy, pixel circle, bun…
+The Dock comes in five styles — **floating**, **islands**, **hug**, **dynamic island** and **transparent** (`Config.options.dock.dockStyle`). It has its own Settings page covering behavior (focused-monitor-only, smart auto-grouping, monitor isolation, hover-to-reveal, pinned-on-startup), content (media widget, weather, notification badges, dividers, overview/pin/trash buttons), and looks (icon tinting, inactive dimming, spacing, corner radii, and a macOS-style magnification with adjustable intensity). Window previews and app-name tooltips are mutually exclusive — pick your favorite. Dock icons can also be cropped with Material shape masks: circle, pill, diamond, pentagon, heart, cookies, clovers, bursts, flower, puffy, pixel circle, bun…
 
 ---
 
