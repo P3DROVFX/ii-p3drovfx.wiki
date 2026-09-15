@@ -7,7 +7,7 @@ It's built from four independent sections, top to bottom:
 1. **Header** — your profile, greeting and quick identity info
 2. **Quick Settings** — toggles and sliders, in Classic or Android flavor
 3. **Notifications** — the integrated notification list
-4. **Bottom widgets** — Calendar, To Do and Timer/Pomodoro pages
+4. **Bottom widgets** — Calendar, To Do, Timer and Notes pages
 
 Each section loads and updates on its own, so the Dashboard never behaves like one monolithic panel.
 
@@ -40,7 +40,7 @@ The Dashboard is a Wayland panel that can live on either side of the screen:
 | Inverted | The opposite side |
 | Left / Right | Forced to a specific side |
 
-A **Keep sidebar loaded** option trades a little memory for instant opening. And when a system dialog opens inside the Dashboard (more below), the interface transitions to spotlight it rather than stacking a popup on top.
+A **Keep sidebar loaded** option trades a little memory for instant opening; the left sidebar has a matching switch (on by default), so it reopens where you left it instead of rebuilding from scratch. And when a system dialog opens inside the Dashboard (more below), the interface transitions to spotlight it rather than stacking a popup on top.
 
 ### Screen corner activation
 
@@ -65,7 +65,17 @@ Frequently-used sliders — **brightness, gamma, volume, microphone** — can ei
 
 ### The toggle catalog
 
-The set of available Quick Toggles is genuinely large. System basics: Wi-Fi/Network, Bluetooth, Audio output, Microphone, Volume/Brightness/Gamma/Mic sliders, Power Profile, Notifications/Do-Not-Disturb (plus an automatic DND mode), System Sounds. Display & comfort: Dark Mode, Night Light, Anti-Flashbang, Screen Shader, Keyboard Backlight. Networking & privacy: VPN, **Tailscale**, **DNS over TLS**, **Cloudflare WARP**, LocalSend. Tools: Screen Snip, Screen Record, Color Picker, Music Recognition, Video Editor, On-Screen Keyboard, Media Widget, EasyEffects, Game Mode, Keep Awake (idle inhibitor), and **Soundcore ANC** control for compatible earbuds.
+The set of available Quick Toggles is genuinely large. System basics: Wi-Fi/Network, Bluetooth, Audio output, Microphone, Volume/Brightness/Gamma/Mic sliders, Power Profile, Notifications/Do-Not-Disturb (plus an automatic DND mode), System Sounds. Display & comfort: Dark Mode, Night Light, Anti-Flashbang, Screen Shader, Keyboard Backlight. Networking & privacy: VPN, **Tailscale**, **DNS over TLS**, **Cloudflare WARP**, LocalSend. Tools: Screen Snip, Screen Record, Color Picker, Music Recognition, Video Editor, On-Screen Keyboard, Media Widget, EasyEffects, Game Mode, Keep Awake (idle inhibitor), [[Notes]], and **Soundcore ANC** control for compatible earbuds.
+
+Added in September:
+
+* **KDE Connect** — the service as a toggle, with the connected device and its battery on the tile and a dialog behind it. See [[Phone Integration|Phone-Integration]].
+* **Laptop Keyboard** — disables the built-in laptop keyboard (handy with an external one on top of it). It is incompatible with the `keyd` daemon: while keyd is active the tile says so and the change only takes effect once keyd is stopped.
+
+### Families and motion
+
+* **One layout per family** — the desktop sidebar is 460 px wide and the [[tablet family's|Tablet-Family]] shade is the whole screen, so each keeps its own Android grid (`sidebar.quickToggles.androidTablet` for the tablet). A family that has never been edited borrows the desktop's arrangement until its first edit.
+* **Dashboard entrance animations** (**Settings → Sidebars**, `Config.options.sidebar.dashboardEntranceAnimations`) turns on entrance animations for the Dashboard's sections; off by default.
 
 ### Inline system dialogs
 
@@ -85,9 +95,9 @@ The center of the Dashboard is the notification list — it occupies the flexibl
 
 ---
 
-## Calendar, To Do and Timer
+## Calendar, To Do, Timer and Notes
 
-The bottom section hosts three productivity pages. The selected page is remembered across sessions, you can cycle them with **Ctrl + Page Up / Ctrl + Page Down**, and the whole section collapses into a compact row showing the date and remaining tasks when you want the notification list to breathe.
+The bottom section hosts up to four pages. The selected page is remembered across sessions, you can cycle them with **Ctrl + Page Up / Ctrl + Page Down**, and the whole section collapses into a compact row showing the date and remaining tasks when you want the notification list to breathe.
 
 ### Calendar
 
@@ -95,7 +105,9 @@ The integrated calendar interface with date information and upcoming events.
 
 ### To Do
 
-More than a local task list — it's a full task manager that can operate standalone or as a frontend for **TickTick**. Tasks are split into unfinished and completed; entries with due dates float to the top.
+More than a local task list — it's a full task manager that can operate standalone or as a frontend for **TickTick** or **Google Tasks** (`Config.options.todo.provider`: `local`, `ticktick` or `googleTasks`). Tasks are split into **Unfinished** and **Done**; entries with due dates float to the top.
+
+The September rework added a proper **new-task sheet** — title, due date (*Today*, *Tomorrow*, *No date* or a date), priority (*Low*, *Medium*, *High*), tags and free-form notes.
 
 **TickTick sync.** With the TickTick Open API configured, the widget switches from local storage to your TickTick Inbox. Creating, completing, deleting and refreshing tasks all sync — so a task added from the sidebar shows up on your phone moments later. The service also refreshes itself every few minutes.
 
@@ -114,7 +126,19 @@ And TickTick is entirely optional: with no credentials, the same interface quiet
 
 ### Timer
 
-The Timer/Pomodoro page — running timers also surface in the [[Dynamic Island|Bar-and-Dynamic-Island]] and keep counting wherever you are.
+Three tabs: the **Pomodoro** (with custom durations), a **stopwatch**, and a **countdown**. Running timers also surface in the [[Dynamic Island|Bar-and-Dynamic-Island]] and keep counting wherever you are.
+
+### Notes
+
+A tab for the [[Notes]] app's store — a quick way to read and jot without opening the full window. **Settings → Sidebars → Notes tab in dashboard** turns it off.
+
+---
+
+## The banner
+
+**Settings → User Profile → Right Sidebar Banner → Enable sidebar banner** (also linked from the Sidebars page) puts a banner across the top of the Dashboard — the wallpaper by default, or a *Custom banner image*.
+
+The sidebar header's avatar can also take a **shape of its own**, separate from the one used elsewhere.
 
 ---
 
@@ -145,7 +169,9 @@ The implementation lives in `modules/ii/sidebarDashboard/`:
 | `quickToggles/AndroidQuickPanel.qml` + `androidStyle/` | The Android Quick Settings system: grid, pages, edit mode, per-toggle components (`Android*Toggle.qml`), catalog and layout logic |
 | `quickToggles/ClassicQuickPanel.qml` + `classicStyle/` | The classic layout |
 | `CenterWidgetGroup.qml` | Hosts the notification list |
-| `BottomWidgetGroup.qml` | Calendar / To Do / Timer tabs, persistence, collapse state, keyboard navigation |
+| `BottomWidgetGroup.qml` | Calendar / To Do / Timer / Notes tabs, persistence, collapse state, keyboard navigation |
+| `modules/common/dashboardWidgets/` | The bottom widgets themselves (`todo/` with the task list and the new-task sheet, timers, the Notes tab) — shared across families |
+| `modules/common/quickToggles/` + `modules/common/models/quickToggles/` | The toggle catalogue, the Android and classic styles and their edit controller — shared across families |
 | `wifiNetworks/`, `bluetoothDevices/`, `volumeMixer/`, `vpn/`, `tailscale/`, `dnsOverTls/`, `nightLight/`, `darkMode/`, `screenShader/`, `idleInhibitor/`, `localSend/` | The inline dialog implementations |
 
 The toggles don't own any system logic themselves — they talk to the shared services (`Network`, `BluetoothStatus`, `Audio`, `VpnService`, `TailscaleService`, `DnsOverTls`, `LocalSend`, `Hyprsunset`, `Idle`, …), which is why the same state shows up consistently in the Bar, the Dynamic Island and here. See [[System Integration|System-Integration]].
