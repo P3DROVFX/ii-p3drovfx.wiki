@@ -29,6 +29,8 @@ The classic phone bridge, driven entirely from the shell:
 * **Actions** — ping, **Find my phone** (make it ring), share a URL or text to the phone, send files, and **browse the phone's filesystem** (SFTP mount)
 * **File drops** — the [[Dynamic Island|Bar-and-Dynamic-Island]] and the At a Glance widget accept drag-and-dropped files and send them via KDE Connect (or LocalSend); the island shows transfer state
 * **Desktop widgets** — a Mobile Battery widget keeps your phone's charge on the wallpaper, and At a Glance surfaces the phone context when its battery runs low
+* **Quick toggle** — KDE Connect has a [[Dashboard|Sidebar-Dashboard]] tile showing the connected device and its battery, with a dialog behind it
+* **Your phone's name** — KDE Connect only reports the marketing model, so the shell reads the name you gave the phone over ADB and uses it everywhere the device is labelled, falling back to the KDE Connect string when ADB is unreachable
 
 ## Screen mirroring (scrcpy)
 
@@ -39,6 +41,8 @@ The Scrcpy page manages full-device mirroring with a serious options panel: stay
 ### App Mode
 
 The standout: instead of mirroring the whole phone, **App Mode** launches a *single Android app* in its own desktop window, on a virtual display with configurable resolution and density. The app list is pulled from the phone, complete with **real launcher icons fetched over adb**, favorites, and a flexible display option that adapts the virtual screen to the window. Your banking app as just another tile on workspace 3.
+
+The icons are cut to a launcher shape of your choosing (under the KDE Connect settings): **Samsung One UI** (the default), **Pixel**, **iOS**, and the stock Android **squircle**, **rounded square**, **square**, **sharp square**, **teardrop** and **cylinder**.
 
 ## Phone as webcam
 
