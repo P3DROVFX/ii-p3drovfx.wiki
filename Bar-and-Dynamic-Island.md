@@ -103,6 +103,8 @@ ii-p3drovfx can simulate rounded screen corners around the Bar. The modes are **
 
 Bar widgets live in three configurable areas — left, center and right — each an ordered list where every entry can be shown, hidden or moved. In vertical mode the same three areas simply become top, middle and bottom.
 
+Reordering is live: while you drag a widget in [[Edit Mode|Edit-Mode]] the row parts around the pointer, the other widgets slide out of the way and a slot the shape of the widget marks where it will land — the bar keeps its width throughout, so nothing else wanders under the pointer.
+
 The center area supports one neat trick: a widget can be flagged as **centered**. Everything before it goes left of center, the flagged widget sits at the exact geometric center, and everything after goes right — so your clock stays perfectly centered even when the two sides have different amounts of content. (With the Islands background this is disabled so widgets can follow the island layout, and *Dynamic Island in Bar Center* hides the center area entirely.)
 
 ### Available widgets
@@ -111,23 +113,39 @@ The Bar's component registry currently offers:
 
 | Category | Widgets |
 |----------|---------|
-| Navigation & shell | Policies panel button, Dashboard panel button, Workspaces, Dock to Panel, Power button |
+| Navigation & shell | Policies panel button, Dashboard panel button, Workspaces, Search bar, Dock to Panel, Power button |
 | Window & media | Active window, Music player, Sports |
-| System info | System monitor, Weather, Battery, Bluetooth devices, System tray, Keyboard layout |
-| Time | Clock, Date, Timer & Pomodoro |
-| Activity indicators | Screen recording, Screen sharing, Phone (scrcpy) |
+| System info | System monitor, Weather, Battery, Bluetooth devices, System tray, Keyboard layout, Port watcher, Privacy pill, AI plan usage |
+| Time | Clock, Date, Timer (Pomodoro, stopwatch and countdown) |
+| Activity indicators | Screen recording, Screen sharing, Phone (scrcpy), Dictation, Mode indicator, Shell update |
 | Utilities | Utility buttons |
+
+A few of the newer ones, briefly: the **shell update** indicator stays invisible while you are up to date and shows a single symbol when the fork has new commits — hover for the count, click to open the updater in a terminal (see [[System Integration|System-Integration]]); the **mode indicator** shows the active [[mode|Modes-and-Routines]] (left-click opens the manager, right-click ends the mode); the **dictation** pill shows while dictation is running — elapsed time and language, with a popup to insert or discard what was said; the **timer** widget got a new design and now shows countdowns as well as the Pomodoro.
 
 ### Per-widget styles
 
 Many widgets ship more than one visual implementation, selected in **Settings → Bar** (and stored under `Config.options.bar.styles`):
 
-* **Workspaces** — Default, Minimal, Expressive, Dock
-* **Music player** — Default, Expressive, Neural
-* **Clock** — Default, Expressive, Material
-* Most others (Battery, Weather, Keyboard layout, System tray, Bluetooth, Power, Resources, …) — Default, Expressive (some also Material)
+* **Workspaces** — Default, Minimal, Expressive, Dock, Index
+* **Music player** — Default, Expressive, Neural, Ring, Tonal
+* **Clock** — Default, Material, Expressive, Neural, Relief
+* **Date** and **Search bar** — Default, Expressive, Neural
+* **Weather** — Default, Expressive, Horizon, Tessera
+* **Utility buttons** — Default, Expressive, Segments
+* **Dashboard panel button** — Default, Expressive, Orbs
+* **Policies panel button** — Default, Expressive, Outline
+* **Power button** — Default, Expressive, Solid, Dot
+* **Screen recording indicator** — Default, Expressive, Neural
+* **Battery** and **Keyboard layout** — Default, Material, Expressive
+* Most others (Active window, System monitor, System tray, Bluetooth, Sports, Timer, Port watcher, AI plan usage) — Default, Expressive
 
-The recording and phone-mirroring indicators are always expressive — they're meant to be noticed. The actual QML implementation for a widget + style combination is resolved dynamically by `BarComponent.qml`.
+The phone-mirroring and mode indicators are always expressive — it's meant to be noticed. The actual QML implementation for a widget + style combination is resolved dynamically by `BarComponent.qml`.
+
+### Expressive colour modes
+
+Almost every expressive widget can pick its own Material role instead of sharing one tint: **Primary**, **Primary container**, **Secondary**, **Secondary container**, **Tertiary**, **Tertiary container**, **Neutral** or **Neutral container**, chosen under *Colour treatment* on each widget's settings card (stored as a `colorMode` under that widget's block in `Config.options.bar`). The recording indicator's Expressive design also comes in *Capsule*, *Badge* and *Ribbon* variants; its Neural design comes in *Duo*, *Slab* and *Meter*, tinted *Alert*, *Tonal*, *Vibrant* or *Neutral* instead.
+
+A couple of widget details worth knowing: the **active window** title can animate between windows (*Animate title change*, `Config.options.bar.activeWindow.animateTransition`); the **battery** popup's time estimate shows days when the number is that large, and *Color battery by power profile* can be switched off; the **dashboard panel button** (Expressive and Orbs styles) can show a power-profile dial that only appears once you leave Balanced (*Show Power profile*, off by default).
 
 ### Scroll actions
 
@@ -139,7 +157,7 @@ Several Bar widgets have rich popups (weather, battery, Bluetooth, keyboard layo
 
 ### Auto-hide
 
-With auto-hide enabled, the Bar slides off-screen until you want it. It comes back when the pointer approaches the edge (with a configurable hover-region width), while a sidebar is open, or — if enabled — while you hold **Super** (with a configurable delay, handy for glancing at the time mid-keybind). The **Push windows** option decides whether the reserved Wayland exclusion zone collapses along with the Bar or keeps tiled windows where they are.
+With auto-hide enabled, the Bar slides off-screen until you want it. It comes back when the pointer approaches the edge, while a sidebar is open, or — if enabled — while you hold **Super** (with a configurable delay, handy for glancing at the time mid-keybind). How eager the edge is comes from four presets — **Instant**, **Hold**, **Wide edge** and **Cautious** — each setting a trigger-area width and hold delay you can then fine-tune (`Config.options.bar.autoHide.mode`, `hoverRegionWidth`, `hoverDelay`). The **Push windows** option decides whether the reserved Wayland exclusion zone collapses along with the Bar or keeps tiled windows where they are.
 
 ### Fullscreen awareness
 
