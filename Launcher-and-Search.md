@@ -49,8 +49,12 @@ Every specialized mode has a configurable prefix (defaults shown):
 | `@` | Translator |
 | `!` | Media downloader |
 | `$` | Run a shell command |
+| `'` | **File content search** — grep inside files with ripgrep |
+| `^` | [[Typing test|Typing-Test]] |
+| `%` | Internet speed test |
+| `&` | Ask the [[AI assistant|AI-Integration]] |
 
-A "default actions" row can also surface the common modes without remembering any of this.
+A "default actions" row can also surface the common modes without remembering any of this. The AI can also be reached without its prefix: `Config.options.search.ai.trigger` is `suggest` by default (an *Ask AI* row under the results), or `auto` (switch to the chat when nothing else matches), or `prefix` only.
 
 ### `/` actions
 
@@ -68,6 +72,41 @@ Several prefixes open full panels rather than a result list:
 * **Media downloader** (`!`) — paste a URL and download via **yt-dlp**, with format/resolution/codec selection, concurrent download limits, metadata embedding, thumbnails, chapters, optional aria2c, proxy and rate-limit support. A proper download manager hiding behind an exclamation mark.
 * **File search** (`,`) — results under your configured directory (default `/home`), with an option to **blur file preview thumbnails** (for those streaming or presenting).
 
+### Search tools
+
+Beyond the prefix panels, Search carries a set of Raycast-style tools. Each one is a switch under **Settings → Launcher → Search modules**, and their results rank directly under Applications by default:
+
+* **Calendar** (off by default; khal, Google or both), **Tasks** (type a task and **Ctrl + N** creates it) and **Timers** — countdowns, Pomodoro, stopwatch and alarms.
+* **Window management** — tiling presets, and moving the window that opened Search to another workspace or monitor.
+* **Screenshots** (browse the clipboard's images), **Quick toggles** (matching system toggles among ordinary results), **Settings in Search** (type *dark mode* or *night light* and change it right there), **Keybinds** (Hyprland's shortcuts plus the custom keybind pages kept in the Cheat Sheet), **Commands** (**Super + Alt + C** opens them directly), **Gmail**, **Today's games** (off by default), **Modes & routines**, and **Tools & Generators** (*uuid*, *password*, *lorem*, *base64*, *json*…, executed and copied locally).
+* **Quicklinks** and **Text snippets** — aliases that open or copy URLs, and reusable text with clipboard and date tokens; each has its own card under **Settings → Launcher**.
+* **Browser sites** — bookmarks and history from your Firefox profile, matched without a prefix.
+* **Calculator** — beyond arithmetic: conversions, percentages and dates, exchange rates refreshed daily, and a history listed by typing the math prefix alone.
+* **File content search** (`'`) — streamed from ripgrep and capped so it never runs away.
+* **Quit process** — force-quit running apps per PID, with a confirmation and a *quit all* row.
+* **GIFs** — a search panel backed by KLIPY (Tenor's API shut down), with a content filter; it asks for a free app key the first time and keeps it in the keyring.
+* **Fix grammar** — corrects the selected text through a single-turn AI task.
+* **Fonts** — every installed family drawn in its own face.
+* **Send files to phone** — file results get KDE Connect and LocalSend actions (**Ctrl + K**) when a device is available.
+* **Typing test** (`^`) — a Monkeytype-style test with its own page: [[Typing test|Typing-Test]].
+
+### Speed test
+
+`%` (or search *speed*) opens an internet speed test against Cloudflare's edge: latency and jitter first, then download, upload or both over 5, 10 or 15 seconds, shown in Mbps or MB/s. Inside the panel, **Space**/**Enter** starts or stops it, **R** runs it again, **M** cycles download/upload/both, **U** switches the unit and **1**/**2**/**3** pick the length; the choices are remembered in `Config.options.search.speedTest`.
+
+### Keybinds and aliases for anything
+
+Any result — an app, a link, a file, a folder, a panel, a setting — can get its own shortcut or alias. Select it, press **Ctrl + K** for *More actions*, choose *Add keybind* and press a letter: from then on **Ctrl + letter** opens that result from the plain Search field (never inside a panel). **Ctrl + K**, **Ctrl + P**, the text-editing letters (A, C, V, X, Z) and any letter Search's own shortcuts use stay reserved. *Add alias* works the same way with a single word you type instead. Both lists can be reviewed and removed under **Settings → Launcher → Aliases**.
+
+### Open it by typing
+
+*Type to search* (**Settings → Launcher → Type to search**, `Config.options.launcher.typeToSearch`, off by default): with nothing on screen to type into, the first printable key opens the launcher with that character already in the field, the way KRunner does. It only arms while no window has keyboard focus and no shell panel is open, so it never takes a key meant for an app.
+
+* **When it listens** — *Empty workspace* (the default: only while the workspace holds no windows at all) or *Nothing focused* (also after clicking the desktop next to an open window).
+* **Keys that open it** — *Letters*, *Letters & digits* or *Everything printable* (the default). Digits are bound unshifted, so on AZERTY the number row is only covered by the last option.
+
+A launcher opened this way closes itself again when the query is deleted; one opened from the shortcut behaves as before.
+
 ### Suggestions
 
 An optional suggestions panel greets you before you type: frecent apps, aliases, and (optionally) recent commands, with a per-section limit. There's also an optional **now-playing bubble** showing the current track right in the search surface.
@@ -76,7 +115,7 @@ An optional suggestions panel greets you before you type: frecent apps, aliases,
 
 ## Behavior and appearance
 
-The search window's base width/height, vertical position (and a centered position style) are configurable, and results outside the app list can be slightly delayed (`nonAppResultDelay`) to keep app matching instant. In **Connect mode** the search drops out of the island; in default mode it's its own surface above the Overview.
+The search window's base width/height, vertical position (and a centered position style) are configurable, and results outside the app list can be slightly delayed (`nonAppResultDelay`) to keep app matching instant. In **Connect mode** the search lives inside the island; in default mode it's its own surface above the Overview. Setting the Overview's animation style to **None** (**Settings → Overview → Disable all animations**) opens Search instantly too, with its result and panel animations switched off.
 
 **Circle to Search**: the [[Region Selector|Screenshot-Editor]]'s image-search action feeds the configured reverse-image-search engine (Google Lens by default) — with the circular gesture selection enabled by default.
 
@@ -88,8 +127,8 @@ Configuration lives in **Settings → Launcher** (behavior, prefixes, suggestion
 
 * `services/LauncherSearch.qml` — the search brain: query routing, prefix dispatch, math evaluation (JS fast-path + `qalc`), system controls with the confirmation flow, actions, aliases, frecency.
 * `modules/ii/overview/SearchWidget.qml` + `SearchBar.qml` + `SearchItem.qml` — the search surface and result rendering.
-* `modules/ii/overview/` panels — `ClipboardPanel`, `EmojiPanel`, `MaterialSymbolsPanel`, `BluetoothPanel`, `TranslatorPanel`, `MediaDownloaderPanel`, `SuggestionsPanel`, `AppGridWidget`.
-* `services/Cliphist.qml`, `services/Emojis.qml`, `services/Translation.qml`, `services/MediaDownloaderService.qml`, `services/AppSearch.qml` — the backing services.
+* `modules/ii/overview/` panels — `ClipboardPanel`, `EmojiPanel`, `MaterialSymbolsPanel`, `BluetoothPanel`, `TranslatorPanel`, `MediaDownloaderPanel`, `SpeedTestPanel`, `TypingTestPanel`, `SuggestionsPanel`, `AppGridWidget`; the tool panels are registered in `modules/common/SearchPanelRegistry.qml`.
+* `services/Cliphist.qml`, `services/Emojis.qml`, `services/Translation.qml`, `services/MediaDownloaderService.qml`, `services/AppSearch.qml`, `services/SpeedTestService.qml` — the backing services; `services/TypeToSearch.qml` arms type-to-search.
 
 (If you're looking for the *Settings* search — the one that finds and highlights configuration cards — that's a separate system, `services/SearchRegistry.qml`.)
 
