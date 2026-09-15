@@ -15,7 +15,8 @@ Everything the Settings app touches — and a fair amount it doesn't — lives i
 | Path | What it holds |
 |------|---------------|
 | `~/.config/illogical-impulse/config.json` | **The** config file — every persistent preference (`Config.options.*`) |
-| `~/.local/state/quickshell/states.json` | Durable state (`Persistent.states.*`): remembered tabs, layout memory, search aliases, Google Drive settings — survives preset changes and config resets |
+| `~/.local/state/quickshell/states.json` | Durable state (`Persistent.states.*`): remembered tabs, layout memory, search aliases, Google Drive settings, tablet home-screen icons — survives preset changes and config resets |
+| `~/.local/state/quickshell/user/notes/` | The [[Notes]] store: `index.json` plus one document per note, with assets and revisions (the old `user/notes.json` is migrated once and kept as `notes.json.migrated`) |
 | `~/.config/illogical-impulse/presets/` | Saved [[Presets|Customization]] (config snapshots + wallpaper copies), plus `.active` — the preset your settings currently come from |
 | `~/.config/illogical-impulse/preset-store/` | Git clones behind installed and published [[store presets|Preset-Store]], and `links.json` |
 | `~/.config/illogical-impulse/workspace_profiles/` | [[Workspace Profiles|Overview-and-Workspaces]], one JSON per profile |
@@ -53,21 +54,24 @@ So yes — hand-editing is safe *and* survivable.
 | Key | Covers |
 |-----|--------|
 | `appearance` | Rounding & sharp mode, fonts, transparency/blur, wallpaper theming + Matugen palette, themed icons, color engine, animation multiplier, app-launch animation, OpenRGB, fake screen rounding |
-| `background` | Wallpaper paths (desktop/lock/light-mode), Wallpaper Engine, parallax, transitions, blur, zoom animations, desktop widgets (`activeWidgets` + per-widget blocks), Media Mode & music video |
+| `background` | Wallpaper paths (desktop/lock/light-mode), Wallpaper Engine, parallax, transitions, blur, zoom animations, desktop widgets (`activeWidgets` + per-widget blocks, `widgets.tintOpacityEnabled`), [[Media Mode|Media-Mode]] (`mediaMode`: immersive layout, crossfade, music video) |
 | `light` | Dark-mode schedule, Night Light, Anti-Flashbang, keyboard-backlight auto-off |
 | `wallpapers`, `wallpaperSelector` | Online wallpaper browser (Wallhaven/Unsplash), selector directories & sorting |
-| `panelFamily` | `"ii"` or `"waffle"` — the active panel family |
+| `panelFamily` | `"ii"`, `"tablet"` or `"waffle"` — the active panel family |
 | `waffles` | Waffle-family options (bar, action center, calendar tweaks) |
+| `tablet` | [[Tablet family|Tablet-Family]] options: home workspace, dock, recents, navigation (Back key), windows (floating, touch handles, split handles), quick-action bubble, drawer, pen, drawing, hub mode, gestures |
 
 ### Interface surfaces
 
 | Key | Covers |
 |-----|--------|
-| `bar` | Everything Bar: position, sizes, corner/group/background styles, expressive colors, layouts, auto-hide, per-widget styles & options, tooltips/popups, Dynamic Island (`floatingNotch`, `dynamicIsland`) |
-| `sidebar` | Dashboard: position, shell mode (`sidebarStyle`), header, quick toggles (+ Android pages), quick sliders, corner-open, AI/translator/booru sidebar modules |
+| `bar` | Everything Bar: position, sizes, corner/group/background styles, expressive colors, layouts, auto-hide (`autoHide.mode`), per-widget styles (`styles`) & options (each widget's `colorMode`), tooltips/popups, Dynamic Island (`floatingNotch`, `dynamicIsland`) |
+| `sidebar` | Dashboard: position, shell mode (`sidebarStyle`), header, quick toggles (+ Android pages, `quickToggles.androidTablet` for the tablet family), quick sliders, corner-open, `dashboardEntranceAnimations`, `bottomGroup.notesTab`, AI/translator/booru sidebar modules |
+| `notes` | The [[Notes]] app: `enable`, `defaultPaper`, `paperStrength`, `autosaveDelay` |
+| `todo` | Task provider (`local`, `ticktick`, `googleTasks`), refresh interval, Google Tasks list |
 | `dock`, `dockToPanel` | Dock behavior, content, appearance, icon shapes |
-| `overview` | Overview: scaling, rows/columns, animations, previews, scrolling style |
-| `search`, `launcher` | Launcher: prefixes, math/system controls, engine, clipboard panel + detectors, suggestions, sizes; pinned apps |
+| `overview` | Overview: scaling, rows/columns, animations (`animationStyle` incl. `none`), previews, scrolling style, `useAppDrawer` |
+| `search`, `launcher` | Launcher: prefixes (`prefix.*`, incl. `fileContent`, `typingTest`, `speedTest`, `ai`), search modules and tools (`modules.*`), the [[typing test|Typing-Test]] (`typingTest`), speed test, AI trigger, math/system controls, engine, clipboard panel + detectors, suggestions, sizes; pinned apps and `typeToSearch` |
 | `cheatsheet` | Cheat Sheet tabs (keybinds, timetable, periodic table, amino acids, commands, Gmail) |
 | `overlay`, `osd`, `osk` | Widget overlay, on-screen display, on-screen keyboard (+ auto-show) |
 | `notifications` | Popup position/timeout/zoom, auto-DND on fullscreen, monitor pinning |
@@ -92,7 +96,7 @@ So yes — hand-editing is safe *and* survivable.
 | `apps` | Default applications used by shell actions (terminal, task manager, update command…) |
 | `policies` | Which left-sidebar modules exist (AI / weeb / wallpapers / translator / player / phone) |
 | `time`, `calendar`, `language` | Clock/date formats, Pomodoro & alarms; calendar locale; UI language & translator |
-| `updates`, `update`, `settingsApp`, `tray` | Update checking, settings-app behavior, tray options |
+| `updates`, `update`, `settingsApp`, `tray` | Package update checking; fork updates (`update.autoCheckInterval`, `update.aiSummary`, `aiSummaryMinCommits`); settings-app behavior; tray options |
 | `userProfile` | Avatar, name, greeting |
 | `workSafety` | The public-network wallpaper/clipboard guard |
 
@@ -102,7 +106,7 @@ So yes — hand-editing is safe *and* survivable.
 
 ## The Settings app
 
-30+ pages, registered in `modules/common/SettingsPageRegistry.qml`: Colors & Themes, Bar, Background, Interface & Fonts, Presets, Sidebars, Dock, Workspaces, Overview, Desktop Widgets, Dynamic Island, Overlays & OSD, Screenshots & Recording, Notifications, Launcher, Clipboard, Cheat Sheet, Windows, Window Tiling, Displays, Touch & Gestures, Media & Music, Language & Time, Weather, AI Assistant, Accounts & Backup, Sound & Alerts, Power & Battery, App Usage, Modes & Routines, Devices & Phone, Privacy & Content, Lock Screen, About & Updates, User Profile.
+30+ pages, registered in `modules/common/SettingsPageRegistry.qml`: Colors & Themes, Bar, Background, Interface & Fonts (which also holds the **Shell family** choice), Presets, Sidebars, Dock, Workspaces, Overview, Desktop Widgets, Dynamic Island, Overlays & OSD (the Notes app switch lives here), Modes & Routines, Screenshots & Recording, Notifications, Launcher, Dictation, Cheat Sheet, Windows, Window Tiling, Displays, Hyprland, Touch & Gestures, Tablet (listed only while the [[tablet family|Tablet-Family]] runs; Dock, Dynamic Island, Modes & Routines, Cheat Sheet and Window Tiling are hidden there), Media & Music, Language & Time, Weather, AI Assistant, Accounts & Backup, Sound & Alerts, Power & Battery, App Usage, Network, Devices & Phone, Privacy & Content, Lock Screen, About & Updates. **User Profile** (opened from the profile button in the Settings window) and **Clipboard** (opened from Privacy & Content) are hidden pages outside the sidebar.
 
 The Settings **search** indexes all of it and jumps straight to (and highlights) the matching card — usually faster than remembering which page a toggle lives on.
 
