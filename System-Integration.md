@@ -41,8 +41,9 @@ Device management without leaving the shell: pairing, connecting, battery levels
 
 * **Brightness** through *both* `brightnessctl` (laptop backlights) and `ddcutil` (external monitors over DDC/CI) — every connected screen gets a working slider
 * **Night Light** (Hyprsunset-based, scheduled, with manual-persistence policy), **Anti-Flashbang**, **Screen Shaders** (custom GLSL over the whole screen), **keyboard-backlight auto-off**, and an **OLED saver** (cursor hiding + dismiss hint)
+* **Idle dim** — after two minutes idle (`hypridle.conf`) the shell fades a 50 % black scrim over every screen, the lock screen included, and lifts it on any input. It replaced dimming the backlight, which never reached external monitors, rounded low brightness levels down to off, and looked like a brightness keypress to the OSDs
 * **Displays** settings page with monitor management and profiles (backed by `monitor_manager.py`)
-* Touch-friendly: **touch gestures** (configurable bindings through a gesture action registry) and an **on-screen keyboard** with an auto-show service that pops it up when a text field gains focus on touch devices
+* Touch-friendly: **touch gestures** (configurable bindings through a gesture action registry) and an **on-screen keyboard** with an auto-show service that pops it up when a text field gains focus on touch devices — on by default now, with a split layout for thumb typing; the whole touch-first experience is the [[Tablet Family|Tablet-Family]]
 
 ## Window management helpers
 
@@ -60,7 +61,8 @@ Device management without leaving the shell: pairing, connecting, battery levels
 ## Monitoring & info
 
 * **Resource usage** — CPU, RAM, disk, temperatures for the Bar's system monitor and the resource widgets; optional **Docker** container monitoring in the Bar
-* **Updates** — an update-count service with the About & Updates page, plus a configurable update command
+* **Updates** — an update-count service with the About & Updates page, plus a configurable update command. Checking for **fork updates** runs on its own schedule (off, every 10 minutes, hourly, daily — the default — or weekly; `Config.options.update.autoCheckInterval`), and new commits come with a changelog grouped into *New*, *Fixes*, *Look* and *Internals*. **Summarize new commits with AI** (**Settings → About**, `Config.options.update.aiSummary`, off by default) adds a short summary once an update is at least `aiSummaryMinCommits` (10) commits deep
+* **The CLI** — installed as both `ii-p3drovfx` and `II-P3DROVFX`, so the command matches however the fork's name is written; the contributors credited on the About page come from `CONTRIBUTORS.json` at the top of the `ii` folder
 * **Weather** (with per-widget layouts), **Sports scores**, **Calendar** (including `khal` sync), **Email** (Gmail API), **Google Drive** — each its own service feeding widgets, the Cheat Sheet and At a Glance
 * Default applications for shell actions (terminal, task manager, network settings, volume mixer…) are configurable under `Config.options.apps`
 
