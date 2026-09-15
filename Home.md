@@ -78,6 +78,22 @@ Widgets live directly on the wallpaper: dozens of clocks, media players, weather
 
 ---
 
+### 📝 Notes
+
+A notes app inside the shell: a block editor with headings, lists, code, tables, pictures, files, link cards and wikilinks; drawing on the page; templates, revisions, reminders and locked notes; Markdown / HTML / PDF export, Google Keep import and a Google Drive backup; and an AI assistant that can rewrite a selection or write into the note.
+
+**[[Explore Notes|Notes]]**
+
+---
+
+### 📱 Tablet Family
+
+Three shells in one: the desktop **illogical-impulse** family, **Waffle**, and a touch-first **Tablet** family with a home screen, an Android-style dock and app drawer, recents, edge gestures, a pen mode, drawing on screen, and a hub mode that turns it into a clock and now-playing display while it charges.
+
+**[[Explore the Tablet Family|Tablet-Family]]**
+
+---
+
 ## 🖥️ More than a bar
 
 The interconnected modules that complete the desktop:
@@ -85,7 +101,9 @@ The interconnected modules that complete the desktop:
 * **[[Bar & Dynamic Island|Bar-and-Dynamic-Island]]** — modular bar layouts and styles, plus a floating Dynamic Island activity hub for media, notifications, transfers, AI agents and live progress
 * **[[Launcher & Search|Launcher-and-Search]]** — apps, prefix-less math and unit conversion, clipboard, emoji, files, windows, downloads and confirmable power actions from one search field
 * **[[Overview & Workspaces|Overview-and-Workspaces]]** — visual workspace management, Workspace Profiles, the Workspace Compactor and multi-monitor Workspace Maps
-* **[[Wallpaper System|Wallpaper-System]]** — parallax, transitions, video and Wallpaper Engine backgrounds, Media Mode with music-video backdrops
+* **[[Wallpaper System|Wallpaper-System]]** — parallax, transitions, video and Wallpaper Engine backgrounds
+* **[[Media Mode|Media-Mode]]** — a full-screen now-playing surface with synced lyrics, an immersive layout, a built-in local music player and music-video backdrops
+* **[[Typing Test|Typing-Test]]** — a Monkeytype-style test inside the launcher, with a finger guide and Vial keyboard support
 * **[[Notifications]]** — the shell *is* the notification daemon: popups, history, DND and lock-screen privacy rules
 * **[[Screen Capture & Recording|Screen-Capture-and-Recording]]** — wf-recorder or OBS backends, region + audio capture, pause/resume
 * **[[Phone Integration|Phone-Integration]]** — KDE Connect, scrcpy App Mode, phone-as-webcam/mic, contacts
@@ -107,13 +125,17 @@ The interconnected modules that complete the desktop:
 * [[Preset Store|Preset-Store]]
 * [[Desktop Widgets|Desktop-Widgets]]
 * [[Edit Mode|Edit-Mode]]
+* [[Notes]]
 
 ### Interface
 
 * [[Bar & Dynamic Island|Bar-and-Dynamic-Island]]
 * [[Launcher & Search|Launcher-and-Search]]
+* [[Typing Test|Typing-Test]]
 * [[Overview & Workspaces|Overview-and-Workspaces]]
 * [[Wallpaper System|Wallpaper-System]]
+* [[Media Mode|Media-Mode]]
+* [[Tablet Family|Tablet-Family]]
 
 ### System
 
