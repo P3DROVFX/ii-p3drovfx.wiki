@@ -31,6 +31,9 @@ Each bind can carry a `description` — that's what the Cheat Sheet displays. Ma
 | **Super + Alt + A** | Toggle left sidebar, detached |
 | **Super + N** | Toggle right sidebar (Dashboard) |
 | **Super + /** | Toggle Cheat Sheet |
+| **Super + Alt + N** | Toggle [[Notes]] |
+| **Super + Alt + C** | Open Search commands |
+| **Super + Shift + D** | Toggle dictation |
 | **Super + I** | Toggle Settings |
 | **Super + U** | Toggle app usage stats |
 | **Super + Y** | Toggle Modes & Routines manager |
@@ -42,8 +45,9 @@ Each bind can carry a `description` — that's what the Cheat Sheet displays. Ma
 | **Super + V** | Clipboard history |
 | **Super + .** | Emoji picker |
 | **Ctrl + Alt + Delete** | Session menu |
-| **Ctrl + Super + P** | Cycle panel family (II ⇄ Waffle) |
+| **Ctrl + Super + P** | Cycle panel family (ii → [[Tablet|Tablet-Family]] → Waffle) |
 | **Ctrl + Super + R** | Restart the shell |
+| **Shift + Super + Alt + /** | Toggle the welcome screen |
 
 ## Utilities
 
@@ -60,6 +64,7 @@ Each bind can carry a `description` — that's what the Cheat Sheet displays. Ma
 | **Super + Shift + R** / **Super + Alt + R** | Record region (no sound) |
 | **Ctrl + Alt + R** | Record fullscreen |
 | **Super + Shift + Alt + R** | Record fullscreen with sound |
+| **Super + Shift + V** | Toggle the [[Video Editor|Video-Editor]] |
 | **Ctrl + Super + T** | Wallpaper selector |
 | **Ctrl + Super + Alt + T** | Random wallpaper |
 | **Ctrl + Super + Shift + D** | Toggle light/dark mode |
@@ -127,7 +132,9 @@ Hardware keys (brightness, volume, media) are bound with `locked = true`, so the
 * **Virtual machine submap** — **Super + Alt + F1** disables all keybinds (so a VM can have them) and re-enables on the same combo.
 * **AI text summary** — **Super + Shift + Alt + right-click** summarizes the selected text via a local Ollama model.
 * **Number keys use raw keycodes**, so workspace switching works on any keyboard layout (AZERTY included).
-* In-app shortcuts (screenshot editor undo/redo, Dashboard tab cycling, profile restore…) are documented on each feature's page.
+* In-app shortcuts (screenshot editor undo/redo, Dashboard tab cycling, profile restore, the [[Notes]] editor, the [[Typing test|Typing-Test]]…) are documented on each feature's page.
+* The [[Tablet family|Tablet-Family]] registers extra global shortcuts you can bind yourself — `appDrawerToggle`, `recentsToggle` — and the Notes app registers `notesToggle`, `notesOpen` and `notesClose`.
+* Inside Search, **Ctrl + K** on a result lets you give it a **Ctrl + letter** keybind or an alias — see [[Launcher & Search|Launcher-and-Search]].
 
 ---
 
