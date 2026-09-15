@@ -65,11 +65,13 @@ Yes, *that* Wallpaper Engine. With `linux-wallpaperengine` installed, the shell 
 
 ## Media Mode
 
+> Media Mode has grown its own page — **[[Media Mode|Media-Mode]]** — covering the immersive layout, the built-in local music player and its queue, crossfade, and where every option lives. The summary below still applies.
+
 Playing music? **Media Mode** transforms the desktop into a full-screen now-playing experience (toggleable per monitor): blurred album art (opacity, blur radius and Material background shape configurable), an animated background (with speed control — and a gentle warning that motion isn't for everyone), **synced lyrics** with horizontal or vertical highlight styles and a millisecond offset adjustment, a player switcher, seek bar, volume slider, and audio **visualizers** (Waves, Bars or Radial). It can even re-color the whole shell from the album art.
 
 ### Music Video Background
 
-The show-off feature: instead of blurred album art, the shell can find the current song's **actual music video** (search suffix configurable, default *"official music video"*), fetch it with **yt-dlp** (up to a chosen resolution) and play it behind the Media Mode UI via **mpvpaper** — with background dimming for readability and a live **color sampler** that keeps the shell's accent in sync with the video every few hundred milliseconds.
+The show-off feature, switched on from inside Media Mode (it never starts on its own, and stops when Media Mode closes): instead of blurred album art, the shell can find the current song's **actual music video** (search suffix configurable, default *"official music video"*), fetch it with **yt-dlp** (up to a chosen resolution) and play it behind the Media Mode UI via **mpvpaper** — with background dimming for readability and a live **color sampler** that keeps the shell's accent in sync with the video every few hundred milliseconds.
 
 ---
 
@@ -87,7 +89,7 @@ A quietly brilliant feature for laptop users: **Work Safety** can automatically 
 
 | Piece | Role |
 |-------|------|
-| `modules/ii/background/` | `Background.qml` / `BackgroundRoot.qml` (the per-screen background window), `wallpaper/` (image rendering & size probing), `parallax/`, `blur/`, `compositor/`, `shaders/`, `MediaMode.qml` + `MediaModeCoverArt.qml`, `BackgroundWidgetsWindow.qml` (the [[widget|Desktop-Widgets]] layer) |
+| `modules/ii/background/` | `Background.qml` / `BackgroundRoot.qml` (the per-screen background window), `wallpaper/` (image rendering & size probing), `parallax/`, `blur/`, `compositor/`, `shaders/`, `MediaMode*.qml` (see [[Media Mode|Media-Mode]]), `BackgroundWidgetsWindow.qml` (the [[widget|Desktop-Widgets]] layer) |
 | `modules/ii/wallpaperSelector/` | The selector UI: directories, sorting, color filtering, image options |
 | `services/Wallpapers.qml` | Wallpaper state, video detection, constraint enforcement |
 | `services/WallpaperBrowser.qml` | Wallhaven / Unsplash search |
@@ -98,6 +100,7 @@ A quietly brilliant feature for laptop users: **Work Safety** can automatically 
 
 ## Related pages
 
+* [[Media Mode|Media-Mode]]
 * [[Customization]]
 * [[Desktop Widgets|Desktop-Widgets]]
 * [[Overview & Workspaces|Overview-and-Workspaces]]
