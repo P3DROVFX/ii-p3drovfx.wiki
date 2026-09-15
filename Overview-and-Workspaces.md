@@ -26,7 +26,9 @@ And it doesn't stop at the visual part. ii-p3drovfx extends Hyprland's workspace
 
 Everything is also reachable through Quickshell IPC and global shortcuts: open, close, toggle, search-only mode, setting a query, or jumping straight into a specific search mode. The runtime state lives in `GlobalStates.overviewOpen`.
 
-The Overview is monitor-aware but frugal about it: the expensive visual window is only created for the currently focused monitor while it's actually needed, and after closing it survives just long enough to finish its closing animation.
+The Overview is monitor-aware but frugal about it: the expensive visual window is only created for the currently focused monitor while it's actually needed, and after closing it survives just long enough to finish its closing animation. It opens on the focused monitor only: other outputs never map a second copy, and the desktop-zoom transition runs on that monitor alone.
+
+**An app drawer instead?** **Settings → Overview → Change Overview to an App Drawer (Experimental)** makes Super, the overview actions and search calls open the [[tablet family's|Tablet-Family]] app drawer while the ii family is active (`Config.options.overview.useAppDrawer`). It was built for the tablet family and is offered as-is. Next to it, *Show GNOME-style workspace overview* adds workspace thumbnails with live screencopies above the drawer's app grid, for switching workspaces and reordering windows.
 
 ---
 
@@ -73,7 +75,7 @@ The active workspace is outlined in the current Material accent color, and the o
 
 ## Animations and desktop zoom
 
-Three entrance styles for the Overview itself: **Slide + Bounce**, **Smooth Slide** and **Zoom In** (some search flows favor Zoom to stay coherent with the search interface). On top of that, the optional **Cascade entrance** staggers workspace cells in with opacity, position and scale transitions.
+Three entrance styles for the Overview itself: **Slide + Bounce**, **Smooth Slide** and **Zoom In** (some search flows favor Zoom to stay coherent with the search interface) — plus **None**, reachable as **Disable all animations**, which switches off the overview *and* search animations at once, disables the cascade below and skips the desktop zoom behind the Overview. On top of that, the optional **Cascade entrance** staggers workspace cells in with opacity, position and scale transitions.
 
 Then there's the fun part: the desktop itself can zoom. When the Overview or Cheat Sheet opens, the wallpaper (and optionally scaled window captures riding on it) pulls away beneath the interface. Eight background styles are available in **Settings → Overview**: **Gnome Like** (the full spatial treatment, with the experimental *Scale windows with wallpaper* option), **Soft Focus**, **Camera Push**, **Depth**, **Card Lift**, **Desaturate**, **Directional**, and **Material Shape** — the last one framing the zoomed wallpaper in a Material shape, with its own drop-shadow and scale options.
 
@@ -102,7 +104,7 @@ Multi-monitor setups often want independent workspace ranges per monitor — say
 
 Workspace configuration is shared with the [[Bar|Bar-and-Dynamic-Island]], so the two surfaces always agree. The Bar workspace indicator can show:
 
-* Workspace **numbers**, styled as Normal, **Han characters** or **Roman numerals**
+* Workspace **numbers**, styled as Normal, **Han characters**, **Roman numerals**, **Greek letters** or **Counting rods** (and the Bar widget itself comes in Default, Minimal, Expressive, Dock and Index styles — see [[Bar & Dynamic Island|Bar-and-Dynamic-Island]])
 * Per-workspace **app icons**, optionally tinted monochrome with a configurable tint strength
 * **Dynamic workspaces** — hide empty ones entirely (or show a fixed count when disabled)
 * An active-workspace indicator drawn as a **Material Shape** — circle, pill, diamond, clover, cookie, burst and friends — or a *random shape* mode if you like surprises
@@ -139,11 +141,13 @@ The compactor preserves window grouping, window order, floating-window geometry 
 
 Like the profile manager, the binary is built locally (Rust is the only requirement) and Settings shows the build command.
 
+**Auto-Compact** (off by default, **Settings → Workspaces → Workspace Compactor**) watches for gaps left by closing or moving windows and compacts on its own after a short delay. When the gap is the workspace you are looking at, compaction waits until you switch away — configurable to compact immediately instead, or to leave that case to the keybind — and a background compaction never moves the view off the current workspace.
+
 ---
 
 ## Configuration
 
-**Settings → Overview** — enable/disable, window previews, icons (+ centering), scaling (auto factor / manual), entrance animation style, cascade entrance, rows/columns, ordering, and the desktop zoom section (zoom animation, background style, scale-windows-with-wallpaper, live screencopy).
+**Settings → Overview** — enable/disable, window previews, icons (+ centering), scaling (auto factor / manual), entrance animation style (or *Disable all animations*), cascade entrance, rows/columns, ordering, and the desktop zoom section (zoom animation, background style, scale-windows-with-wallpaper, live screencopy), plus an **Experimental** section with the app-drawer mode.
 
 **Settings → Workspaces** — Workspace Map & Overview sync, number display & styles, app icons & tinting, dynamic workspaces, shown-workspace count, Material Shape for the active indicator, and the Workspace Compactor's build/setup card.
 
