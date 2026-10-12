@@ -85,5 +85,12 @@ Everything above follows the same pattern: `services/*.qml` singletons own the s
 * [[Phone Integration|Phone-Integration]]
 * [[Architecture]]
 * [[Configuration Reference|Configuration-Reference]]
+* [[Network]] — Wi-Fi, hotspot, VPN, Tailscale, DNS over TLS
+* [[Displays]] — monitors, brightness, calibration, Always On Display
+* [[EasyEffects]]
+* [[Rclone and Google Drive|Rclone-and-Google-Drive]]
+* [[Dictation]] · [[Music Recognition|Music-Recognition]]
+* [[Port Watcher and Docker|Port-Watcher-and-Docker]]
+* [[Installer and CLI|Installer-and-CLI]]
 
 [← Back to Home](Home)

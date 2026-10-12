@@ -96,5 +96,7 @@ Two Rust binaries handle work QML shouldn't: `workspace_profile_manager` (captur
 * [[Bar & Dynamic Island|Bar-and-Dynamic-Island]]
 * [[Keybinds]]
 * [[Known Issues|Known-Issues]]
+* [[Settings App|Settings-App]]
+* [[Installer and CLI|Installer-and-CLI]]
 
 [← Back to Home](Home)

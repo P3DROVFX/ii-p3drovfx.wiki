@@ -81,6 +81,7 @@ Each bind can carry a `description` — that's what the Cheat Sheet displays. Ma
 | **Super + Shift + ←/→/↑/↓** | Move window in direction |
 | **Super + Alt + ←/→/↑/↓** | Quick-tile through Tiling Assistant zones (again at the edge to untile) |
 | **Super + Alt + Tab** (+ Shift) | Next / previous tiling layout |
+| **Alt + Tab** (+ Shift) | Window switcher — release Alt to switch, type to search, **Alt + `** for the current app's windows ([[Tiling and Window Switcher|Tiling-and-Window-Switcher]]) |
 | **Super + Q** | Close window |
 | **Super + Shift + Alt + Q** | Force-kill window |
 | **Super + Alt + Space** | Toggle floating |
@@ -145,5 +146,9 @@ Hardware keys (brightness, volume, media) are bound with `locked = true`, so the
 * [[Screenshot Editor|Screenshot-Editor]]
 * [[Configuration Reference|Configuration-Reference]]
 * [[Architecture]]
+* [[Tiling and Window Switcher|Tiling-and-Window-Switcher]] — Alt + Tab and tiling zones
+* [[Game Overlay|Game-Overlay]]
+* [[Dictation]]
+* [[Displays]] — Always On Display
 
 [← Back to Home](Home)

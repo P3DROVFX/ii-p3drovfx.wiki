@@ -122,5 +122,7 @@ API keys and tokens (TickTick, Gmail, AI providers) belong in the **system keyri
 * [[Hyprland Settings|Hyprland-Settings]] — the compositor's own settings, which live in Lua rather than in `config.json`
 * [[Architecture]] — how Config fits into the shell
 * [[Known Issues|Known-Issues]]
+* [[Settings App|Settings-App]] — where each key lives in the UI
+* [[Backup and Restore|Backup-and-Restore]]
 
 [← Back to Home](Home)

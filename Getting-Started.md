@@ -109,5 +109,9 @@ If you hit something new, open an issue in the [ii-p3drovfx repository](https://
 * [[Customization]]
 * [[Configuration Reference|Configuration-Reference]]
 * [[Known Issues|Known-Issues]]
+* [[Installer and CLI|Installer-and-CLI]] — updating, switching branches, optional features
+* [[Welcome App|Welcome-App]] — the first-run guide
+* [[Settings App|Settings-App]]
+* [[Google Cloud Setup|Google-Cloud-Setup]] — before connecting Gmail, Calendar or Drive
 
 [← Back to Home](Home)

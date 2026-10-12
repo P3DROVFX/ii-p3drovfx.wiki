@@ -141,5 +141,9 @@ Configuration lives in **Settings → Launcher** (behavior, prefixes, suggestion
 * [[Screenshot Editor|Screenshot-Editor]]
 * [[Keybinds]]
 * [[AI Integration|AI-Integration]]
+* [[Clipboard]]
+* [[Translator]]
+* [[Music Recognition|Music-Recognition]]
+* [[Network]] — speed test
 
 [← Back to Home](Home)

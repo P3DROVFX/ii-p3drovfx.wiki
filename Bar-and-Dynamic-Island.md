@@ -298,5 +298,11 @@ The island reimplements nothing it can borrow: MPRIS, Notifications, Network, Bl
 * [[Phone Integration|Phone-Integration]]
 * [[Screen Capture & Recording|Screen-Capture-and-Recording]]
 * [[AI Integration|AI-Integration]]
+* [[Clock App|Clock-App]]
+* [[Weather]] · [[Sports Scores|Sports-Scores]]
+* [[Port Watcher and Docker|Port-Watcher-and-Docker]]
+* [[Network]] · [[Earbuds]]
+* [[Dictation]] · [[Music Recognition|Music-Recognition]]
+* [[Clipboard]]
 
 [← Back to Home](Home)

@@ -110,6 +110,11 @@ The interconnected modules that complete the desktop:
 * **[[Modes & Routines|Modes-and-Routines]]** — named setups that apply a bundle of settings and put them back, plus if-this-then-that routines driven by schedules, apps, games, battery, networks and devices
 * **[[AI Integration|AI-Integration]]** — a built-in assistant with multiple providers, local models, tools that can edit your config, and a usage dashboard
 * **[[System Integration|System-Integration]]** — audio, networking, Bluetooth, power, displays, polkit and everything else the shell wires into
+* **[[Clock App|Clock-App]]** — alarms that wake the machine, timers, stopwatch, world clocks, Pomodoro, bedtime and reminders
+* **[[Calendar and Timetable|Calendar-and-Timetable]]** — month and week views backed by khal / vdirsyncer, with Google and Outlook import
+* **[[Gmail Integration|Gmail-Integration]]** and **[[Rclone and Google Drive|Rclone-and-Google-Drive]]** — mail and Drive inside the shell
+* **[[Game Overlay|Game-Overlay]]** — Super + G overlay with crosshair, FPS limiter, performance HUD, Discord voice and Full Game Mode
+* **[[Tiling and Window Switcher|Tiling-and-Window-Switcher]]** — snap zones for floating windows and a searchable Alt + Tab
 
 ---
 
@@ -118,6 +123,9 @@ The interconnected modules that complete the desktop:
 ### Start here
 
 * [[Getting Started|Getting-Started]]
+* [[Installer and CLI|Installer-and-CLI]]
+* [[Welcome App|Welcome-App]]
+* [[Settings App|Settings-App]]
 * [[Sidebar Dashboard|Sidebar-Dashboard]]
 * [[Screenshot Editor|Screenshot-Editor]]
 * [[Video Editor|Video-Editor]]
@@ -131,16 +139,48 @@ The interconnected modules that complete the desktop:
 
 * [[Bar & Dynamic Island|Bar-and-Dynamic-Island]]
 * [[Launcher & Search|Launcher-and-Search]]
+* [[Clipboard]]
 * [[Typing Test|Typing-Test]]
 * [[Overview & Workspaces|Overview-and-Workspaces]]
+* [[Tiling and Window Switcher|Tiling-and-Window-Switcher]]
+* [[Dock]]
+* [[Lock Screen|Lock-Screen]]
 * [[Wallpaper System|Wallpaper-System]]
 * [[Media Mode|Media-Mode]]
+* [[Weather]]
 * [[Tablet Family|Tablet-Family]]
+
+### Productivity and tools
+
+* [[Clock App|Clock-App]]
+* [[Calendar and Timetable|Calendar-and-Timetable]]
+* [[To-Do and Tasks|To-Do-and-Tasks]]
+* [[Sports Scores|Sports-Scores]]
+* [[Translator]] · [[Screen Translator|Screen-Translator]]
+* [[Dictation]] · [[Music Recognition|Music-Recognition]]
+* [[Teleprompter]] · [[Live Draw|Live-Draw]]
+* [[LocalSend]]
+* [[Cheat Sheet|Cheat-Sheet]]
+* [[Port Watcher and Docker|Port-Watcher-and-Docker]]
+
+### Integrations and accounts
+
+* [[Google Cloud Setup|Google-Cloud-Setup]] — one project for Gmail, Calendar, Tasks and Drive
+* [[Gmail Integration|Gmail-Integration]]
+* [[Khal Integration|Khal-Integration]]
+* [[Rclone and Google Drive|Rclone-and-Google-Drive]]
+* [[Backup and Restore|Backup-and-Restore]]
+* [[Phone Integration|Phone-Integration]]
+* [[Earbuds]]
+* [[EasyEffects]]
 
 ### System
 
 * [[System Integration|System-Integration]]
-* [[Phone Integration|Phone-Integration]]
+* [[Network]] — Wi-Fi, hotspot, VPN, Tailscale, DNS over TLS, speed test
+* [[Displays]] — monitors, brightness, calibration, Always On Display
+* [[Game Overlay|Game-Overlay]]
+* [[App Usage|App-Usage]]
 * [[Modes & Routines|Modes-and-Routines]]
 * [[AI Integration|AI-Integration]]
 * [[Screen Capture & Recording|Screen-Capture-and-Recording]]
