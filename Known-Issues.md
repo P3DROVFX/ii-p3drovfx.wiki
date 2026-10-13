@@ -8,8 +8,6 @@ The honest page. ii-p3drovfx is an actively developed personal project with expe
 
 ## Open issues
 
-* **LocalSend 1.18.x compatibility** ([#103](https://github.com/P3DROVFX/ii-p3drovfx/issues/103)) — LocalSend's v1.18 update changed the protocol. `dev` added mTLS support and a resilient path fallback, which fixes discovery/sending for most cases, but the underlying `localsend-cli` helper is deprecated and not fully compatible with 1.18.x (there are reports of received files arriving corrupted). A migration to the official LocalSend CLI is the likely long-term fix.
-* **Google Tasks** ([#104](https://github.com/P3DROVFX/ii-p3drovfx/issues/104)) — feature request: the To-Do widget currently syncs with TickTick only.
 
 ## Requirements to double-check first
 
@@ -40,11 +38,6 @@ The built-in updater (**Settings → About & Updates**) can switch sources and u
 * Custom desktop widgets installed as **extensions** live in `user_widgets/` — prefer the extension mechanism over editing shell files directly.
 * If you hack on the shell itself, keep your changes in a git branch or fork.
 
-## Recently fixed (so you don't report them again)
-
-* Changing the configuration language caused a Quickshell SIGSEGV ([#75](https://github.com/P3DROVFX/ii-p3drovfx/issues/75)) — fixed.
-* Hyprland update breaking screencopy previews in dock/overview ([#64](https://github.com/P3DROVFX/ii-p3drovfx/issues/64)) — fixed.
-* LocalSend discovery after the 1.18 protocol change — partially fixed on `dev` (see above).
 
 ## Diagnosing problems
 
